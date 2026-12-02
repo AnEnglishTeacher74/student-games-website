@@ -757,7 +757,8 @@
 
     function satirTemizle(hamSatir) {
         return hamSatir
-            .replace(//g, "")
+            .replace(/
+/g, "")
             .trim()
             .replace(/^\d+[\-\.\)]\s*/, "")
             .replace(/[.!?]+$/, "")
