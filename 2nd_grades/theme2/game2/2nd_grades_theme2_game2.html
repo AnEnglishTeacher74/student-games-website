@@ -487,6 +487,8 @@
     let oyunDonguId = null;
     let sonZaman = 0;
     let oyunAktif = false;
+    let ogrenciAdi = "";
+    let ogrenciSinifi = "";
 
     let aktifSes = null;
     let sesBaglami = null;
@@ -580,9 +582,10 @@
             if (!yanit.ok) throw new Error("Dosya bulunamadı");
             const metin = await yanit.text();
             const satirlar = metin
-                .split(/?
-|,/)
-                .map(s => s.replace(/^\d+[\-\.\)]\s*/, "").trim().toLowerCase())
+                .split("\n")
+                .join(",")
+                .split(",")
+                .map(s => s.replace(/\r/g, "").replace(/^\d+[\-\.\)]\s*/, "").trim().toLowerCase())
                 .filter(s => s.length > 0);
             if (satirlar.length > 0) {
                 kelimeListesi = satirlar;
@@ -595,12 +598,6 @@
                 baslaBtn.innerText = "Başla ▶";
             }
         }
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", kelimeleriYukle);
-    } else {
-        kelimeleriYukle();
     }
 
     function enterKontrol(e) {
