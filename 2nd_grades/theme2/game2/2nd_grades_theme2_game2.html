@@ -409,8 +409,8 @@
             <span>Puan: <strong id="puan">0</strong></span>
             <span id="canGosterge" class="can-rozet">❤️❤️❤️❤️</span>
             <span id="sureGosterge" class="sure-rozet">0 sn</span>
-            <a href="https://anenglishteacher74.github.io/student-games-website/" class="cikis-link">🏠 Ana Sayfa</a>
-        </div>
+            <a href="../../../index.html" class="cikis-link">🏠 Ana Sayfa</a>
+                 </div>
 
         <div class="hedef-panel">
             <div class="hedef-yazi-kutu">
@@ -580,7 +580,8 @@
             if (!yanit.ok) throw new Error("Dosya bulunamadı");
             const metin = await yanit.text();
             const satirlar = metin
-                .split(/?
+                .split(/
+?
 |,/)
                 .map(s => s.replace(/^\d+[\-\.\)]\s*/, "").trim().toLowerCase())
                 .filter(s => s.length > 0);
