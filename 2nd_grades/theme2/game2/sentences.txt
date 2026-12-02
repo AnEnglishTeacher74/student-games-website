@@ -10,3 +10,5 @@ window
 table
 desk
 scissors
+computer
+glue
