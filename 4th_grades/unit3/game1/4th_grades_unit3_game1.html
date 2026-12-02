@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cartoon Characters Car Race - 4th Grade</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 12px;
+        }
+
+        .kart {
+            background: white;
+            width: 100%;
+            max-width: 660px;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .input-grup {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .input-grup label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .input-grup input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            user-select: text;
+        }
+        .input-grup input:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.12s, background-color 0.2s, opacity 0.2s;
+            margin: 4px;
+            touch-action: manipulation;
+        }
+        .btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+        .btn-basla {
+            background-color: #2563eb;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px;
+            font-size: 17px;
+        }
+        .btn-basla:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+        .btn-anasayfa {
+            background-color: #64748b;
+            color: white;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .btn-anasayfa:hover {
+            background-color: #475569;
+        }
+        .btn-ses {
+            background-color: #f59e0b;
+            color: white;
+            font-size: 15px;
+            padding: 10px 16px;
+        }
+        .btn-ses:hover:not(:disabled) {
+            background-color: #d97706;
+        }
+
+        .ust-bilgi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .sure-rozet {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+        }
+        .can-rozet {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .cikis-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: #f1f5f9;
+        }
+
+        .hedef-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin-bottom: 12px;
+        }
+        .hedef-yazi-kutu {
+            text-align: left;
+        }
+        .hedef-etiket {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #3b82f6;
+        }
+        .hedef-kelime {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.2;
+        }
+
+        .yol-sahne {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #334155;
+            background: #475569;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.25);
+        }
+
+        .kenar-serit {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 14px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #ef4444 0px,
+                #ef4444 22px,
+                #f8fafc 22px,
+                #f8fafc 44px
+            );
+            z-index: 2;
+        }
+        .kenar-sol { left: 0; border-right: 2px solid #1e293b; }
+        .kenar-sag { right: 0; border-left: 2px solid #1e293b; }
+
+        .serit-cizgisi {
+            position: absolute;
+            top: -50px;
+            width: 6px;
+            height: calc(100% + 100px);
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.75) 0px,
+                rgba(255, 255, 255, 0.75) 28px,
+                transparent 28px,
+                transparent 56px
+            );
+            transform: translateX(-50%);
+            z-index: 1;
+            animation: yolAkisi 0.9s linear infinite;
+        }
+        .serit-1 { left: 33.33%; }
+        .serit-2 { left: 66.66%; }
+
+        @keyframes yolAkisi {
+            from { transform: translate(-50%, -56px); }
+            to { transform: translate(-50%, 0px); }
+        }
+
+        .yol-sahne.duraklatildi .serit-cizgisi {
+            animation-play-state: paused;
+        }
+    .esya-kart {
+            position: absolute;
+            width: 126px;
+            min-height: 104px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 2.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 4px;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            z-index: 3;
+            transform: translate(-50%, -50%);
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+
+        
+        .esya-kart.hedef-vuruldu {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+        .esya-kart.hasar-aldi {
+            background: #fee2e2;
+            border-color: #dc2626;
+        }
+
+
+      .esya-gorsel-kutu {
+            width: 100%;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .esya-gorsel-kutu img,
+        .esya-gorsel-kutu svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        
+
+        .esya-isim {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.15;
+            text-align: center;
+            word-break: break-word;
+            display: none;
+        }
+
+        .araba-kutu {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            width: 66px;
+            height: 92px;
+            transform: translateX(-50%);
+            z-index: 4;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        .araba-kutu.hasar-titreme {
+            animation: arabaHasar 0.35s ease;
+        }
+        @keyframes arabaHasar {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(calc(-50% - 7px)) rotate(-6deg); }
+            75% { transform: translateX(calc(-50% + 7px)) rotate(6deg); }
+        }
+
+        .hasar-katman {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            border-radius: 10px;
+            transition: opacity 0.25s ease;
+        }
+        .hasar-katman.hasar-1 { opacity: 0.25; background: radial-gradient(circle, rgba(245,158,11,0.5) 0%, transparent 75%); }
+        .hasar-katman.hasar-2 { opacity: 0.45; background: radial-gradient(circle, rgba(249,115,22,0.6) 0%, transparent 75%); }
+        .hasar-katman.hasar-3 { opacity: 0.65; background: radial-gradient(circle, rgba(239,68,68,0.7) 0%, transparent 75%); }
+
+        .dokunmatik-kontroller {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-top: 12px;
+        }
+        .yon-btn {
+            width: 78px;
+            height: 52px;
+            font-size: 22px;
+            font-weight: 800;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1e293b;
+            border-radius: 12px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .yon-btn:active {
+            background: #dbeafe;
+            border-color: #2563eb;
+            transform: scale(0.96);
+        }
+
+        .mesaj {
+            font-weight: bold;
+            font-size: 15.5px;
+            min-height: 24px;
+            margin: 10px 0 2px 0;
+        }
+
+        .yildiz-kutusu {
+            font-size: 52px;
+            margin: 14px 0;
+            letter-spacing: 8px;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .kayit-bilgi {
+            font-size: 13px;
+            color: #15803d;
+            background: #dcfce7;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #86efac;
+        }
+        .gizli { display: none; }
+
+       @media (max-width: 520px) {
+            .kart { padding: 16px; }
+            .yol-sahne { height: 320px; }
+            .esya-kart { width: 108px; min-height: 92px; }
+            .esya-gorsel-kutu { width: 100%; height: 78px; }
+            .esya-isim { font-size: 11.5px; }
+            .hedef-kelime { font-size: 21px; }
+        }
+        
+    </style>
+</head>
+<body>
+
+<div class="kart">
+    <div id="girisEkrani">
+        <h2>🚗 Cartoon Characters Car Race</h2>
+        <p style="color: #64748b; margin-bottom: 16px;">4. Sınıf (3. Ünite) — Doğru Hareketi Bul ve Yarışı Tamamla!</p>
+        <div class="input-grup">
+            <label for="ogrenciAd">Adın ve Soyadın:</label>
+            <input type="text" id="ogrenciAd" placeholder="Örn: Ali Demir" onkeydown="enterKontrol(event)">
+        </div>
+        <div class="input-grup">
+            <label for="ogrenciSinif">Sınıfın:</label>
+            <input type="text" id="ogrenciSinif" placeholder="Örn: 4-A" onkeydown="enterKontrol(event)">
+        </div>
+        <button id="baslaBtn" type="button" class="btn btn-basla" onclick="oyunuBaslat()">Başla ▶</button>
+        <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
+    </div>
+
+    <div id="oyunEkrani" class="gizli">
+        <div class="ust-bilgi">
+            <span id="oyuncuBilgi">Öğrenci: -</span>
+            <span>Kelime: <strong id="kelimeNo">1</strong> / <strong id="toplamKelime">6</strong></span>
+            <span>Puan: <strong id="puan">0</strong></span>
+            <span id="canGosterge" class="can-rozet">❤️❤️❤️❤️</span>
+            <span id="sureGosterge" class="sure-rozet">0 sn</span>
+            <a href="https://anenglishteacher74.github.io/student-games-website/" class="cikis-link">🏠 Ana Sayfa</a>
+        </div>
+
+        <div class="hedef-panel">
+            <div class="hedef-yazi-kutu">
+                <div class="hedef-etiket">Hedef Hareket / Find This Action</div>
+                <div id="hedefKelime" class="hedef-kelime">climb</div>
+            </div>
+            <button id="sesBtn" type="button" class="btn btn-ses" onclick="hedefiDinle()" title="Dinle">🔊 Listen</button>
+        </div>
+
+        <div id="yolSahne" class="yol-sahne">
+            <div class="kenar-serit kenar-sol"></div>
+            <div class="kenar-serit kenar-sag"></div>
+            <div class="serit-cizgisi serit-1"></div>
+            <div class="serit-cizgisi serit-2"></div>
+
+            <div id="nesneKatmani"></div>
+
+            <div id="arabaKutu" class="araba-kutu">
+                <svg viewBox="0 0 80 112" width="100%" height="100%">
+                    <ellipse cx="40" cy="58" rx="22" ry="44" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                    <rect x="24" y="34" width="32" height="44" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+                    <path d="M27,42 Q40,36 53,42 L51,54 L29,54 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M30,68 L50,68 L52,76 Q40,80 28,76 Z" fill="#7dd3fc" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="12" y="22" width="8" height="20" rx="3" fill="#1e293b"/>
+                    <rect x="60" y="22" width="8" height="20" rx="3" fill="#1e293b"/>
+                    <rect x="12" y="70" width="8" height="20" rx="3" fill="#1e293b"/>
+                    <rect x="60" y="70" width="8" height="20" rx="3" fill="#1e293b"/>
+                    <circle cx="28" cy="16" r="4" fill="#fef08a"/>
+                    <circle cx="52" cy="16" r="4" fill="#fef08a"/>
+                </svg>
+                <div id="hasarKatman" class="hasar-katman"></div>
+            </div>
+        </div>
+
+        <div id="mesajAlani" class="mesaj">Sol / Sağ ok tuşları veya alttaki düğmelerle doğru harekete sür!</div>
+
+        <div class="dokunmatik-kontroller">
+            <button type="button" class="yon-btn" onclick="seritDegistir(-1)" aria-label="Sola Git">◀</button>
+            <button type="button" class="yon-btn" onclick="seritDegistir(1)" aria-label="Sağa Git">▶</button>
+        </div>
+    </div>
+
+    <div id="sonucEkrani" class="gizli">
+        <h2>🎉 Yarış Tamamlandı!</h2>
+        <div id="yildizAlani" class="yildiz-kutusu"></div>
+        <p id="sonucMetni" style="font-size: 18px; line-height: 1.6; color: #334155;"></p>
+        <div id="kayitDurumu" class="kayit-bilgi">Sonucun öğretmenine gönderiliyor...</div>
+        <button type="button" class="btn btn-basla" onclick="location.reload()">Tekrar Oyna ↻</button>
+        <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
+    </div>
+</div>
+
+<script>
+    const OYUNUN_ADI = "Cartoon Characters Car Race 4. sınıf";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzH1gudYaYuoip_UYOTXQJVUwyXjhoOMm5SlYlvxyzmLz7xg3bp1A3PkX9nNJLlSk4/exec";
+
+    const VARSAYILAN_KELIMELER = [
+        "climb", "fly", "swim", "jump", "dance", "sing"
+    ];
+
+    const MAKSIMUM_CAN = 4;
+    const DOGRU_PUAN = 10;
+    const CARPMA_CEZASI = 5;
+    const SERIT_MERKEZLERI = [18.5, 50, 81.5];
+
+    let kelimeListesi = [...VARSAYILAN_KELIMELER];
+    let mevcutHedefIndex = 0;
+    let puan = 0;
+    let kalanCan = MAKSIMUM_CAN;
+    let mevcutSerit = 1;
+    let gecenSaniye = 0;
+    let sureZamanlayici = null;
+    let oyunDonguId = null;
+    let sonZaman = 0;
+    let oyunAktif = false;
+    let ogrenciAdi = "";
+    let ogrenciSinifi = "";
+
+    let aktifSes = null;
+    let sesBaglami = null;
+    let hazirSesler = [];
+    let yolNesneleri = [];
+    let nesneKimligiSayaci = 1;
+    let dalgaBeklemeMesafesi = 0;
+
+    function sureyiBicimlendir(toplamSn) {
+        if (toplamSn < 60) {
+            return `${toplamSn} sn`;
+        }
+        const dk = Math.floor(toplamSn / 60);
+        const sn = toplamSn % 60;
+        const snYazi = String(sn).padStart(2, "0");
+        return `${dk} dk ${snYazi} sn`;
+    }
+
+    function sureSayaciniGuncelle() {
+        const el = document.getElementById("sureGosterge");
+        if (el) el.innerText = sureyiBicimlendir(gecenSaniye);
+    }
+
+    function sureSayaciniBaslat() {
+        sureSayaciniDurdur();
+        sureSayaciniGuncelle();
+        sureZamanlayici = setInterval(() => {
+            if (!oyunAktif) return;
+            gecenSaniye++;
+            sureSayaciniGuncelle();
+        }, 1000);
+    }
+
+    function sureSayaciniDurdur() {
+        if (sureZamanlayici) {
+            clearInterval(sureZamanlayici);
+            sureZamanlayici = null;
+        }
+    }
+
+    function canGostergesiniGuncelle() {
+        const el = document.getElementById("canGosterge");
+        if (el) {
+            el.innerText = "❤️".repeat(Math.max(0, kalanCan)) + "🖤".repeat(Math.max(0, MAKSIMUM_CAN - kalanCan));
+        }
+
+        const hasarKatman = document.getElementById("hasarKatman");
+        if (hasarKatman) {
+            hasarKatman.className = "hasar-katman";
+            const hasarSeviyesi = MAKSIMUM_CAN - kalanCan;
+            if (hasarSeviyesi >= 1 && hasarSeviyesi <= 3) {
+                hasarKatman.classList.add(`hasar-${hasarSeviyesi}`);
+            }
+        }
+    }
+
+    function puanGostergesiniGuncelle() {
+        const el = document.getElementById("puan");
+        if (el) el.innerText = puan;
+    }
+
+    function sesBaglaminiHazirla() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!sesBaglami) sesBaglami = new AudioCtx();
+            if (sesBaglami.state === "suspended") sesBaglami.resume().catch(() => {});
+            return sesBaglami;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function tarayiciSesleriniYukle() {
+        try {
+            if (!("speechSynthesis" in window)) return;
+            hazirSesler = window.speechSynthesis.getVoices() || [];
+        } catch (err) {}
+    }
+
+    if ("speechSynthesis" in window) {
+        tarayiciSesleriniYukle();
+        window.speechSynthesis.onvoiceschanged = tarayiciSesleriniYukle;
+    }
+
+    function satirTemizle(hamSatir) {
+        return hamSatir
+            .replace(/\r/g, "")
+            .trim()
+            .replace(/^\d+[\-\.\)]\s*/, "")
+            .trim()
+            .toLowerCase();
+    }
+
+    async function kelimeleriYukle() {
+        const baslaBtn = document.getElementById("baslaBtn");
+        if (baslaBtn) {
+            baslaBtn.disabled = true;
+            baslaBtn.innerText = "Kelimeler yükleniyor...";
+        }
+
+        try {
+            const yanit = await fetch("sentences.txt", { cache: "no-store" });
+            if (!yanit.ok) {
+                throw new Error("sentences.txt bulunamadı");
+            }
+
+            const metin = await yanit.text();
+            const satirlar = metin
+                .split("\n")
+                .join(",")
+                .split(",")
+                .map(satirTemizle)
+                .filter(s => s.length > 0);
+
+            if (satirlar.length > 0) {
+                kelimeListesi = Array.from(new Set(satirlar));
+            } else {
+                kelimeListesi = [...VARSAYILAN_KELIMELER];
+            }
+        } catch (err) {
+            kelimeListesi = [...VARSAYILAN_KELIMELER];
+        } finally {
+            const toplamEl = document.getElementById("toplamKelime");
+            if (toplamEl) toplamEl.innerText = kelimeListesi.length;
+
+            if (baslaBtn) {
+                baslaBtn.disabled = false;
+                baslaBtn.innerText = "Başla ▶";
+            }
+        }
+    }
+
+    function enterKontrol(e) {
+        if (e && e.key === "Enter") {
+            e.preventDefault();
+            oyunuBaslat();
+        }
+    }
+
+    function diziyiKaristir(dizi) {
+        const kopya = [...dizi];
+        for (let i = kopya.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
+        }
+        return kopya;
+    }
+
+    function sesAdaylariniSiraylaCal(adayYollar, yedekMetin) {
+        try {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.resume();
+            }
+        } catch (err) {}
+
+        try {
+            if (aktifSes) {
+                aktifSes.pause();
+                aktifSes.currentTime = 0;
+            }
+        } catch (err) {}
+
+        let yedekCalindi = false;
+        const yedekOku = () => {
+            if (yedekCalindi || !yedekMetin) return;
+            yedekCalindi = true;
+            tarayiciSesiyleOku(yedekMetin);
+        };
+
+        let idx = 0;
+        function deneSonraki() {
+            if (idx >= adayYollar.length) {
+                yedekOku();
+                return;
+            }
+            const yol = adayYollar[idx++];
+            try {
+                const sesDosyasi = new Audio(yol);
+                sesDosyasi.playsInline = true;
+                aktifSes = sesDosyasi;
+
+                sesDosyasi.onerror = deneSonraki;
+                const oynatPromise = sesDosyasi.play();
+                if (oynatPromise && typeof oynatPromise.catch === "function") {
+                    oynatPromise.catch(deneSonraki);
+                }
+            } catch (err) {
+                deneSonraki();
+            }
+        }
+
+        deneSonraki();
+    }
+
+    function hedefiDinle() {
+        sesBaglaminiHazirla();
+        const aktifKelime = kelimeListesi[mevcutHedefIndex];
+        if (!aktifKelime) return;
+        const parcalar = aktifKelime.trim().toLowerCase().split(/\s+/);
+        const sonKelime = parcalar[parcalar.length - 1] || aktifKelime;
+        const adaylar = [];
+
+        [aktifKelime, sonKelime].forEach(ifade => {
+            const kodlu = encodeURIComponent(ifade);
+            const altCizgi = encodeURIComponent(ifade.split(" ").join("_"));
+            adaylar.push(`sesler/${kodlu}.mp3`, `sesler/${altCizgi}.mp3`);
+        });
+
+        sesAdaylariniSiraylaCal(Array.from(new Set(adaylar)), aktifKelime);
+    }
+
+    function tarayiciSesiyleOku(kelime) {
+        try {
+            if (!("speechSynthesis" in window)) return;
+            tarayiciSesleriniYukle();
+            window.speechSynthesis.resume();
+
+            const metin = new SpeechSynthesisUtterance(kelime);
+            metin.lang = 'en-US';
+            metin.rate = 0.85;
+
+            const ingilizceSes = hazirSesler.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+            if (ingilizceSes) metin.voice = ingilizceSes;
+
+            setTimeout(() => {
+                try {
+                    window.speechSynthesis.speak(metin);
+                } catch (err) {}
+            }, 50);
+        } catch (err) {}
+    }
+
+    async function neseliDingCal(dogruMu) {
+        try {
+            const ctx = sesBaglaminiHazirla();
+            if (!ctx) return;
+            if (ctx.state === "suspended") await ctx.resume();
+
+            const simdi = ctx.currentTime;
+            if (dogruMu) {
+                const notalar = [659.25, 783.99, 1046.50];
+                notalar.forEach((frekans, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(frekans, simdi + i * 0.10);
+                    gain.gain.setValueAtTime(0.001, simdi + i * 0.10);
+                    gain.gain.exponentialRampToValueAtTime(0.32, simdi + i * 0.10 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, simdi + i * 0.10 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(simdi + i * 0.10);
+                    osc.stop(simdi + i * 0.10 + 0.48);
+                });
+            } else {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(250, simdi);
+                osc.frequency.exponentialRampToValueAtTime(185, simdi + 0.18);
+                gain.gain.setValueAtTime(0.001, simdi);
+                gain.gain.linearRampToValueAtTime(0.11, simdi + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, simdi + 0.22);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(simdi);
+                osc.stop(simdi + 0.23);
+            }
+        } catch (e) {}
+    }
+
+    function dosyaVaryasyonlariniOlustur(kelime) {
+        const temiz = kelime.trim().toLowerCase().replace(/[.!?]+$/, "");
+        const parcalar = temiz.split(/\s+/);
+        const sonKelime = parcalar[parcalar.length - 1] || temiz;
+        const sonIkiKelime = parcalar.length >= 2 ? parcalar.slice(-2).join(" ") : temiz;
+
+        const adayMetinler = Array.from(new Set([temiz, sonIkiKelime, sonKelime]));
+        const tabanlar = new Set();
+
+        adayMetinler.forEach(ifade => {
+            tabanlar.add(ifade);
+            tabanlar.add(ifade.split(" ").join("_"));
+            tabanlar.add(ifade.split(" ").join("-"));
+            tabanlar.add(ifade.split(" ").join(""));
+        });
+
+        const uzantilar = ["png", "jpg", "jpeg", "jfif", "webp"];
+        const adaylar = [];
+
+        Array.from(tabanlar).forEach(t => {
+            const kodluTaban = encodeURIComponent(t);
+            uzantilar.forEach(uz => {
+                adaylar.push(`resimler/${kodluTaban}.${uz}`);
+            });
+        });
+        return adaylar;
+    }
+
+    function esyaSvgUret(kelime) {
+        const temiz = kelime.trim().toLowerCase().replace(/[.!?]+$/, "");
+        const parcalar = temiz.split(/\s+/);
+        const sonKelime = parcalar[parcalar.length - 1] || temiz;
+        const k = cizimlerAnahtarBul(temiz, sonKelime);
+
+        const cizimler = {
+            "climb": `<svg viewBox="0 0 200 140"><rect x="65" y="18" width="8" height="104" rx="3" fill="#b45309"/><rect x="125" y="18" width="8" height="104" rx="3" fill="#b45309"/><line x1="65" y1="38" x2="133" y2="38" stroke="#d97706" stroke-width="6"/><line x1="65" y1="68" x2="133" y2="68" stroke="#d97706" stroke-width="6"/><line x1="65" y1="98" x2="133" y2="98" stroke="#d97706" stroke-width="6"/><circle cx="99" cy="34" r="9" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M99,43 L99,76 M99,52 L74,38 M99,52 L124,66 M99,76 L76,98 M99,76 L122,96" stroke="#2563eb" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+            "fly": `<svg viewBox="0 0 200 140"><path d="M25,75 Q65,30 115,58 L168,46 L146,72 L166,86 L112,84 Q75,112 25,75 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><polygon points="85,62 115,24 126,62" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/><polygon points="92,80 118,116 128,82" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/><circle cx="52" cy="68" r="4" fill="#ffffff"/></svg>`,
+            "swim": `<svg viewBox="0 0 200 140"><path d="M15,82 Q45,68 75,82 T135,82 T185,82 L185,122 L15,122 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/><circle cx="122" cy="54" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M112,64 L78,72 L52,58 M84,70 L66,88" stroke="#f97316" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M25,98 Q55,86 85,98 T145,98 T178,98" fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+            "dive": `<svg viewBox="0 0 200 140"><rect x="18" y="22" width="14" height="96" rx="4" fill="#0284c7"/><rect x="28" y="34" width="38" height="10" rx="3" fill="#38bdf8"/><circle cx="92" cy="48" r="9" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M98,54 L132,76 L154,68 M132,76 L148,102" stroke="#ef4444" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M20,112 Q60,100 100,112 T180,112" fill="none" stroke="#38bdf8" stroke-width="4"/></svg>`,
+            "run": `<svg viewBox="0 0 200 140"><circle cx="116" cy="30" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M112,40 L94,74 L126,96 L142,118 M94,74 L68,94 L46,86 M104,50 L134,60 L152,46 M104,50 L82,42 L68,54" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="25" y1="122" x2="175" y2="122" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8,6"/></svg>`,
+            "jump": `<svg viewBox="0 0 200 140"><circle cx="100" cy="26" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M100,36 L100,72 M100,46 L68,26 M100,46 L132,26 M100,72 L74,94 M100,72 L126,94" stroke="#9333ea" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M72,114 Q100,102 128,114" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5,5"/></svg>`,
+            "dance": `<svg viewBox="0 0 200 140"><circle cx="100" cy="28" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M100,38 L100,74 M100,48 L66,34 M100,52 L134,38 M100,74 L72,108 M100,74 L132,102" stroke="#ec4899" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="42" cy="36" r="5" fill="#f59e0b"/><path d="M47,36 L47,20 L58,17 L58,24" fill="none" stroke="#f59e0b" stroke-width="3"/><circle cx="152" cy="48" r="5" fill="#8b5cf6"/><path d="M157,48 L157,32 L168,29 L168,36" fill="none" stroke="#8b5cf6" stroke-width="3"/></svg>`,
+            "sing": `<svg viewBox="0 0 200 140"><circle cx="88" cy="42" r="11" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M88,53 L88,108 M88,68 L64,84 M88,68 L114,76" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="122" cy="76" r="6" fill="#334155" stroke="#0f172a" stroke-width="2"/><path d="M138,38 Q148,48 138,58 M148,30 Q164,48 148,66" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/><circle cx="166" cy="84" r="5" fill="#ec4899"/><path d="M171,84 L171,66 L182,63 L182,70" fill="none" stroke="#ec4899" stroke-width="3"/></svg>`,
+            "cook": `<svg viewBox="0 0 200 140"><path d="M68,42 Q68,20 100,20 Q132,20 132,42 Z" fill="#ffffff" stroke="#475569" stroke-width="3"/><rect x="74" y="42" width="52" height="10" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/><rect x="44" y="74" width="86" height="36" rx="8" fill="#475569" stroke="#1e293b" stroke-width="3"/><rect x="130" y="84" width="32" height="10" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/><path d="M68,64 Q62,56 68,48 M92,64 Q86,56 92,48 M116,64 Q110,56 116,48" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></svg>`,
+            "carry": `<svg viewBox="0 0 200 140"><circle cx="76" cy="34" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M76,44 L76,108 M76,58 L104,64 M76,58 L56,76 M76,80 L56,108 M76,80 L96,108" stroke="#0d9488" stroke-width="5.5" stroke-linecap="round" fill="none"/><rect x="100" y="34" width="56" height="46" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><line x1="100" y1="57" x2="156" y2="57" stroke="#92400e" stroke-width="2.5"/></svg>`,
+            "catch": `<svg viewBox="0 0 200 140"><circle cx="72" cy="34" r="10" fill="#fde68a" stroke="#1e293b" stroke-width="2.5"/><path d="M72,44 L72,108 M72,58 L114,50 M72,58 L52,78 M72,82 L50,108 M72,82 L94,108" stroke="#2563eb" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="136" cy="48" r="13" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><path d="M125,42 Q136,50 147,42 M125,54 Q136,46 147,54" fill="none" stroke="#ffffff" stroke-width="2"/></svg>`,
+            "drive": `<svg viewBox="0 0 200 140"><rect x="30" y="64" width="140" height="34" rx="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/><path d="M56,64 L74,38 L124,38 L142,64 Z" fill="#bae6fd" stroke="#1d4ed8" stroke-width="3"/><circle cx="62" cy="98" r="15" fill="#1e293b" stroke="#64748b" stroke-width="4"/><circle cx="138" cy="98" r="15" fill="#1e293b" stroke="#64748b" stroke-width="4"/></svg>`,
+            "ride a bike": `<svg viewBox="0 0 200 140"><circle cx="52" cy="94" r="22" fill="none" stroke="#1e293b" stroke-width="5"/><circle cx="148" cy="94" r="22" fill="none" stroke="#1e293b" stroke-width="5"/><path d="M52,94 L94,94 L126,56 L84,56 Z M94,94 L84,56 M126,56 L148,94 M126,56 L118,42" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="28" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="2"/><path d="M106,36 L92,56 M106,38 L120,44" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+            "ride a horse": `<svg viewBox="0 0 200 140"><path d="M42,84 L126,84 L142,52 L162,48 L156,64 L138,70 L132,114 L120,114 L122,92 L62,92 L58,114 L46,114 L50,92 L36,108 L28,100 Z" fill="#92400e" stroke="#451a03" stroke-width="2.5"/><circle cx="96" cy="36" r="8" fill="#fde68a" stroke="#1e293b" stroke-width="2"/><path d="M96,44 L94,74 M96,48 L118,56" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+            "play football": `<svg viewBox="0 0 200 140"><circle cx="100" cy="70" r="36" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/><polygon points="100,52 115,63 109,81 91,81 85,63" fill="#1e293b"/><line x1="100" y1="34" x2="100" y2="52" stroke="#1e293b" stroke-width="3"/><line x1="134" y1="58" x2="115" y2="63" stroke="#1e293b" stroke-width="3"/><line x1="66" y1="58" x2="85" y2="63" stroke="#1e293b" stroke-width="3"/><line x1="121" y1="98" x2="109" y2="81" stroke="#1e293b" stroke-width="3"/><line x1="79" y1="98" x2="91" y2="81" stroke="#1e293b" stroke-width="3"/></svg>`,
+            "play the guitar": `<svg viewBox="0 0 200 140"><rect x="115" y="22" width="12" height="56" rx="4" transform="rotate(35 121 50)" fill="#78350f" stroke="#451a03" stroke-width="2.5"/><circle cx="78" cy="88" r="24" fill="#f59e0b" stroke="#78350f" stroke-width="3"/><circle cx="62" cy="102" r="17" fill="#d97706" stroke="#78350f" stroke-width="3"/><circle cx="74" cy="91" r="7" fill="#451a03"/><line x1="74" y1="91" x2="132" y2="34" stroke="#fef3c7" stroke-width="2"/></svg>`,
+            "play the piano": `<svg viewBox="0 0 200 140"><rect x="26" y="42" width="148" height="62" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><rect x="34" y="64" width="132" height="32" rx="3" fill="#ffffff"/><rect x="48" y="64" width="10" height="19" fill="#0f172a"/><rect x="66" y="64" width="10" height="19" fill="#0f172a"/><rect x="98" y="64" width="10" height="19" fill="#0f172a"/><rect x="116" y="64" width="10" height="19" fill="#0f172a"/><rect x="134" y="64" width="10" height="19" fill="#0f172a"/></svg>`,
+            "do puzzles": `<svg viewBox="0 0 200 140"><path d="M46,34 L86,34 L86,52 A8,8 0 0,1 86,68 L86,86 L68,86 A8,8 0 0,0 52,86 L46,86 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><path d="M86,34 L126,34 L126,52 A8,8 0 0,0 126,68 L126,86 L108,86 A8,8 0 0,1 92,86 L86,86 L86,68 A8,8 0 0,0 86,52 Z" fill="#facc15" stroke="#92400e" stroke-width="3"/></svg>`
+        };
+
+        if (cizimler[k]) return cizimler[k];
+        return `<svg viewBox="0 0 200 140"><rect x="24" y="25" width="152" height="90" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/><text x="100" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">${sonKelime}</text></svg>`;
+    }
+
+    function cizimlerAnahtarBul(tamMetin, sonKelime) {
+        const bilinenAnahtarlar = [
+            "ride a bike", "ride a horse", "play football",
+            "play the guitar", "play the piano", "do puzzles",
+            "climb", "fly", "swim", "dive", "run",
+            "jump", "dance", "sing", "cook", "carry",
+            "catch", "drive"
+        ];
+        const bulunan = bilinenAnahtarlar.find(anahtar => tamMetin.includes(anahtar));
+        return bulunan || sonKelime;
+    }
+
+    function gorselKutuyaYerlestir(kutuEl, kelime) {
+        if (!kutuEl) return;
+        const adaylar = dosyaVaryasyonlariniOlustur(kelime);
+        const yedekSvg = esyaSvgUret(kelime);
+        kutuEl.innerHTML = yedekSvg;
+
+        let idx = 0;
+        let yuklendi = false;
+        const img = document.createElement("img");
+        img.alt = kelime;
+
+        img.onload = () => {
+            if (yuklendi) return;
+            yuklendi = true;
+            kutuEl.innerHTML = "";
+            kutuEl.appendChild(img);
+        };
+
+        img.onerror = () => {
+            if (yuklendi) return;
+            deneSonraki();
+        };
+
+        function deneSonraki() {
+            if (yuklendi) return;
+            if (idx >= adaylar.length) return;
+            img.src = adaylar[idx++];
+        }
+
+        deneSonraki();
+    }
+
+    function arabaKonumunuGuncelle() {
+        const araba = document.getElementById("arabaKutu");
+        if (!araba) return;
+        araba.style.left = `${SERIT_MERKEZLERI[mevcutSerit]}%`;
+    }
+
+    function seritDegistir(yon) {
+        if (!oyunAktif) return;
+        sesBaglaminiHazirla();
+        mevcutSerit = Math.max(0, Math.min(2, mevcutSerit + yon));
+        arabaKonumunuGuncelle();
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (!oyunAktif) return;
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+            e.preventDefault();
+            seritDegistir(-1);
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+            e.preventDefault();
+            seritDegistir(1);
+        }
+    });
+
+    function yolNesneleriniTemizle() {
+        const katman = document.getElementById("nesneKatmani");
+        if (katman) katman.innerHTML = "";
+        yolNesneleri = [];
+        dalgaBeklemeMesafesi = 0;
+    }
+
+    function hedefiGuncelle(sesiCal = false) {
+        const aktifKelime = kelimeListesi[mevcutHedefIndex];
+        const hedefEl = document.getElementById("hedefKelime");
+        const kelimeNoEl = document.getElementById("kelimeNo");
+        const toplamEl = document.getElementById("toplamKelime");
+
+        if (hedefEl) hedefEl.innerText = aktifKelime;
+        if (kelimeNoEl) kelimeNoEl.innerText = mevcutHedefIndex + 1;
+        if (toplamEl) toplamEl.innerText = kelimeListesi.length;
+
+        if (sesiCal) {
+            hedefiDinle();
+        }
+    }
+
+    function dalgaOlustur() {
+        const katman = document.getElementById("nesneKatmani");
+        if (!katman) return;
+
+        const aktifKelime = kelimeListesi[mevcutHedefIndex];
+        const digerKelimeler = kelimeListesi.filter(k => k !== aktifKelime);
+        const karisikDiger = diziyiKaristir(digerKelimeler);
+
+        const seritSecenekleri = diziyiKaristir([0, 1, 2]);
+        const dalgaBoyutu = Math.random() < 0.65 ? 3 : 2;
+        const secilenSeritler = seritSecenekleri.slice(0, dalgaBoyutu);
+        const hedefSerit = secilenSeritler[Math.floor(Math.random() * secilenSeritler.length)];
+
+        let engelSayaci = 0;
+        secilenSeritler.forEach((seritIdx) => {
+            const hedefMi = seritIdx === hedefSerit;
+            const kelime = hedefMi
+                ? aktifKelime
+                : (karisikDiger[engelSayaci++] || aktifKelime);
+
+            const kartEl = document.createElement("div");
+            kartEl.className = "esya-kart";
+            kartEl.style.left = `${SERIT_MERKEZLERI[seritIdx]}%`;
+            kartEl.style.top = "-55px";
+
+            const gorselKutu = document.createElement("div");
+            gorselKutu.className = "esya-gorsel-kutu";
+            gorselKutuyaYerlestir(gorselKutu, kelime);
+
+            const isimEl = document.createElement("div");
+            isimEl.className = "esya-isim";
+            isimEl.innerText = kelime;
+
+            kartEl.appendChild(gorselKutu);
+            kartEl.appendChild(isimEl);
+            katman.appendChild(kartEl);
+
+            yolNesneleri.push({
+                id: nesneKimligiSayaci++,
+                serit: seritIdx,
+                kelime: kelime,
+                hedefMi: hedefMi,
+                y: -55,
+                el: kartEl,
+                etkilesimOldu: false
+            });
+        });
+
+        dalgaBeklemeMesafesi = 310;
+    }
+
+    function carpmaKontrolu(nesne, sahneYuksekligi) {
+        if (nesne.etkilesimOldu) return;
+
+        const arabaUst = sahneYuksekligi - 114;
+        const arabaAlt = sahneYuksekligi - 22;
+        const kartYariYukseklik = 44;
+
+        const kartUst = nesne.y - kartYariYukseklik;
+        const kartAlt = nesne.y + kartYariYukseklik;
+
+        const dikeyCakisma = kartAlt >= arabaUst + 8 && kartUst <= arabaAlt - 8;
+        const ayniSerit = nesne.serit === mevcutSerit;
+
+        if (!dikeyCakisma || !ayniSerit) return;
+
+        nesne.etkilesimOldu = true;
+        const mesajEl = document.getElementById("mesajAlani");
+
+        if (nesne.hedefMi) {
+            nesne.el.classList.add("hedef-vuruldu");
+            puan += DOGRU_PUAN;
+            puanGostergesiniGuncelle();
+            neseliDingCal(true);
+
+            if (mesajEl) {
+                mesajEl.style.color = "#16a34a";
+                mesajEl.innerText = `Harika! "${nesne.kelime}" bulundu (+${DOGRU_PUAN} puan).`;
+            }
+
+            mevcutHedefIndex++;
+            if (mevcutHedefIndex >= kelimeListesi.length) {
+                oyunuBitir();
+            } else {
+                hedefiGuncelle(true);
+            }
+        } else {
+            nesne.el.classList.add("hasar-aldi");
+            kalanCan = Math.max(0, kalanCan - 1);
+            puan = Math.max(0, puan - CARPMA_CEZASI);
+            puanGostergesiniGuncelle();
+            canGostergesiniGuncelle();
+            neseliDingCal(false);
+
+            const araba = document.getElementById("arabaKutu");
+            if (araba) {
+                araba.classList.remove("hasar-titreme");
+                void araba.offsetWidth;
+                araba.classList.add("hasar-titreme");
+            }
+
+            if (mesajEl) {
+                mesajEl.style.color = "#dc2626";
+                mesajEl.innerText = `"${nesne.kelime}" engeline çarptın! (-${CARPMA_CEZASI} puan, -1 can)`;
+            }
+
+            if (kalanCan <= 0) {
+                oyunuBitir();
+            }
+        }
+    }
+
+    function oyunDongusu(zaman) {
+        if (!oyunAktif) return;
+
+        if (!sonZaman) sonZaman = zaman;
+        const dt = Math.min(0.05, (zaman - sonZaman) / 1000);
+        sonZaman = zaman;
+
+        const sahne = document.getElementById("yolSahne");
+        const sahneYuksekligi = sahne ? sahne.clientHeight : 360;
+        const hiz = 115;
+        const adim = hiz * dt;
+
+        dalgaBeklemeMesafesi -= adim;
+        if (dalgaBeklemeMesafesi <= 0) {
+            dalgaOlustur();
+        }
+
+        const kalanNesneler = [];
+        for (const nesne of yolNesneleri) {
+            nesne.y += adim;
+            nesne.el.style.top = `${nesne.y}px`;
+
+            carpmaKontrolu(nesne, sahneYuksekligi);
+            if (!oyunAktif) return;
+
+            if (nesne.y < sahneYuksekligi + 70) {
+                kalanNesneler.push(nesne);
+            } else {
+                nesne.el.remove();
+            }
+        }
+        yolNesneleri = kalanNesneler;
+
+        oyunDonguId = requestAnimationFrame(oyunDongusu);
+    }
+
+    async function oyunuBaslat() {
+        const adInput = document.getElementById("ogrenciAd");
+        const sinifInput = document.getElementById("ogrenciSinif");
+        ogrenciAdi = adInput ? adInput.value.trim() : "";
+        ogrenciSinifi = sinifInput ? sinifInput.value.trim() : "";
+
+        if (!ogrenciAdi || !ogrenciSinifi) {
+            alert("Lütfen adını ve sınıfını yaz!");
+            return;
+        }
+
+        await kelimeleriYukle();
+
+        if (!Array.isArray(kelimeListesi) || kelimeListesi.length === 0) {
+            kelimeListesi = [...VARSAYILAN_KELIMELER];
+        }
+
+        sesBaglaminiHazirla();
+        tarayiciSesleriniYukle();
+
+        kelimeListesi = diziyiKaristir(kelimeListesi);
+        mevcutHedefIndex = 0;
+        puan = 0;
+        kalanCan = MAKSIMUM_CAN;
+        mevcutSerit = 1;
+        gecenSaniye = 0;
+        oyunAktif = true;
+        sonZaman = 0;
+
+        puanGostergesiniGuncelle();
+        canGostergesiniGuncelle();
+        arabaKonumunuGuncelle();
+        yolNesneleriniTemizle();
+
+        const yolSahne = document.getElementById("yolSahne");
+        if (yolSahne) yolSahne.classList.remove("duraklatildi");
+
+        const mesajEl = document.getElementById("mesajAlani");
+        if (mesajEl) {
+            mesajEl.style.color = "#334155";
+            mesajEl.innerText = "Sol / Sağ ok tuşları veya alttaki düğmelerle doğru harekete sür!";
+        }
+
+        document.getElementById("girisEkrani").classList.add("gizli");
+        document.getElementById("sonucEkrani").classList.add("gizli");
+        document.getElementById("oyunEkrani").classList.remove("gizli");
+
+        document.getElementById("oyuncuBilgi").innerText = `${ogrenciAdi} (${ogrenciSinifi})`;
+        hedefiGuncelle(true);
+        sureSayaciniBaslat();
+
+        if (oyunDonguId) cancelAnimationFrame(oyunDonguId);
+        oyunDonguId = requestAnimationFrame(oyunDongusu);
+    }
+
+    async function oyunuBitir() {
+        oyunAktif = false;
+        sureSayaciniDurdur();
+        if (oyunDonguId) {
+            cancelAnimationFrame(oyunDonguId);
+            oyunDonguId = null;
+        }
+
+        const yolSahne = document.getElementById("yolSahne");
+        if (yolSahne) yolSahne.classList.add("duraklatildi");
+
+        document.getElementById("oyunEkrani").classList.add("gizli");
+        document.getElementById("sonucEkrani").classList.remove("gizli");
+
+        const maksimumPuan = Math.max(1, kelimeListesi.length * DOGRU_PUAN);
+        const basariYuzdesi = (puan / maksimumPuan) * 100;
+        const toplamSureYazi = sureyiBicimlendir(gecenSaniye);
+
+        let yildizSayisi = 1;
+        let yildizMesaji = "Güzel deneme! Biraz daha pratikle harika olacaksın.";
+        if (basariYuzdesi >= 80 && kalanCan > 0) {
+            yildizSayisi = 3;
+            yildizMesaji = "Mükemmel! Tam bir yarış yıldızısın!";
+        } else if (basariYuzdesi >= 50) {
+            yildizSayisi = 2;
+            yildizMesaji = "Çok iyi iş çıkardın!";
+        }
+
+        const bitisNedeni = kalanCan <= 0
+            ? "Araba 4 çarpma hasarı aldığı için yarış bitti."
+            : "Tüm hareketleri başarıyla tamamladın!";
+
+        document.getElementById("yildizAlani").innerText = "⭐".repeat(yildizSayisi) + "☆".repeat(3 - yildizSayisi);
+        document.getElementById("sonucMetni").innerHTML = `
+            <strong>${ogrenciAdi}</strong> (${ogrenciSinifi})<br>
+            ${yildizMesaji}<br>
+            <span style="font-size:15px; color:#64748b;">${bitisNedeni}</span><br>
+            Toplam Puanın: <strong>${puan} / ${maksimumPuan}</strong><br>
+            Süre: <strong>${toplamSureYazi}</strong>
+        `;
+
+        await googleTabloyaKaydet(maksimumPuan, yildizSayisi, toplamSureYazi);
+    }
+
+    async function googleTabloyaKaydet(maksimumPuan, yildizSayisi, toplamSureYazi) {
+        const simdi = new Date();
+        const tarihSaat = simdi.toLocaleDateString('tr-TR') + " " +
+                          simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        const durumKutusu = document.getElementById("kayitDurumu");
+
+        const veriPaketi = {
+            oyun_adi: OYUNUN_ADI,
+            ogrenci_adi: ogrenciAdi,
+            sinifi: ogrenciSinifi,
+            puan: `${puan} / ${maksimumPuan}`,
+            sure: toplamSureYazi,
+            puan_sure: `${puan} / ${maksimumPuan} / ${toplamSureYazi}`,
+            yildiz: `${yildizSayisi} Yıldız`,
+            tarih_saat: tarihSaat
+        };
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(veriPaketi)
+            });
+            if (durumKutusu) {
+                durumKutusu.innerHTML = "✅ Tebrikler! Sonucun öğretmeninin listesine başarıyla kaydedildi.";
+            }
+        } catch (err) {
+            if (durumKutusu) {
+                durumKutusu.style.background = "#fef3c7";
+                durumKutusu.style.color = "#92400e";
+                durumKutusu.innerHTML = "ℹ️ Oyun tamamlandı (Çevrimdışı mod).";
+            }
+        }
+    }
+
+    kelimeleriYukle();
+</script>
+
+</body>
+</html>
