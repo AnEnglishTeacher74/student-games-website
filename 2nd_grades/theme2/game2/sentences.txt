@@ -1,0 +1,12 @@
+pencil
+book
+notebook
+pencil case
+rubber
+sharpener
+bag
+door
+window
+table
+desk
+scissors
