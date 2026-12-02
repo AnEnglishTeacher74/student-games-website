@@ -468,7 +468,6 @@
     const OYUNUN_ADI = "Cartoon Characters Car Race 4. sınıf";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzH1gudYaYuoip_UYOTXQJVUwyXjhoOMm5SlYlvxyzmLz7xg3bp1A3PkX9nNJLlSk4/exec";
 
-    // sentences.txt okunamazsa veya bos olursa kullanilacak 6 fiillik yedek liste
     const VARSAYILAN_KELIMELER = [
         "climb", "fly", "swim", "jump", "dance", "sing"
     ];
@@ -1105,4 +1104,98 @@
 
         document.getElementById("girisEkrani").classList.add("gizli");
         document.getElementById("sonucEkrani").classList.add("gizli");
-        document.getElementById("oy
+        document.getElementById("oyunEkrani").classList.remove("gizli");
+
+        document.getElementById("oyuncuBilgi").innerText = `${ogrenciAdi} (${ogrenciSinifi})`;
+        hedefiGuncelle(true);
+        sureSayaciniBaslat();
+
+        if (oyunDonguId) cancelAnimationFrame(oyunDonguId);
+        oyunDonguId = requestAnimationFrame(oyunDongusu);
+    }
+
+    async function oyunuBitir() {
+        oyunAktif = false;
+        sureSayaciniDurdur();
+        if (oyunDonguId) {
+            cancelAnimationFrame(oyunDonguId);
+            oyunDonguId = null;
+        }
+
+        const yolSahne = document.getElementById("yolSahne");
+        if (yolSahne) yolSahne.classList.add("duraklatildi");
+
+        document.getElementById("oyunEkrani").classList.add("gizli");
+        document.getElementById("sonucEkrani").classList.remove("gizli");
+
+        const maksimumPuan = Math.max(1, kelimeListesi.length * DOGRU_PUAN);
+        const basariYuzdesi = (puan / maksimumPuan) * 100;
+        const toplamSureYazi = sureyiBicimlendir(gecenSaniye);
+
+        let yildizSayisi = 1;
+        let yildizMesaji = "Güzel deneme! Biraz daha pratikle harika olacaksın.";
+        if (basariYuzdesi >= 80 && kalanCan > 0) {
+            yildizSayisi = 3;
+            yildizMesaji = "Mükemmel! Tam bir yarış yıldızısın!";
+        } else if (basariYuzdesi >= 50) {
+            yildizSayisi = 2;
+            yildizMesaji = "Çok iyi iş çıkardın!";
+        }
+
+        const bitisNedeni = kalanCan <= 0
+            ? "Araba 4 çarpma hasarı aldığı için yarış bitti."
+            : "Tüm hareketleri başarıyla tamamladın!";
+
+        document.getElementById("yildizAlani").innerText = "⭐".repeat(yildizSayisi) + "☆".repeat(3 - yildizSayisi);
+        document.getElementById("sonucMetni").innerHTML = `
+            <strong>${ogrenciAdi}</strong> (${ogrenciSinifi})<br>
+            ${yildizMesaji}<br>
+            <span style="font-size:15px; color:#64748b;">${bitisNedeni}</span><br>
+            Toplam Puanın: <strong>${puan} / ${maksimumPuan}</strong><br>
+            Süre: <strong>${toplamSureYazi}</strong>
+        `;
+
+        await googleTabloyaKaydet(maksimumPuan, yildizSayisi, toplamSureYazi);
+    }
+
+    async function googleTabloyaKaydet(maksimumPuan, yildizSayisi, toplamSureYazi) {
+        const simdi = new Date();
+        const tarihSaat = simdi.toLocaleDateString('tr-TR') + " " +
+                          simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        const durumKutusu = document.getElementById("kayitDurumu");
+
+        const veriPaketi = {
+            oyun_adi: OYUNUN_ADI,
+            ogrenci_adi: ogrenciAdi,
+            sinifi: ogrenciSinifi,
+            puan: `${puan} / ${maksimumPuan}`,
+            sure: toplamSureYazi,
+            puan_sure: `${puan} / ${maksimumPuan} / ${toplamSureYazi}`,
+            yildiz: `${yildizSayisi} Yıldız`,
+            tarih_saat: tarihSaat
+        };
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(veriPaketi)
+            });
+            if (durumKutusu) {
+                durumKutusu.innerHTML = "✅ Tebrikler! Sonucun öğretmeninin listesine başarıyla kaydedildi.";
+            }
+        } catch (err) {
+            if (durumKutusu) {
+                durumKutusu.style.background = "#fef3c7";
+                durumKutusu.style.color = "#92400e";
+                durumKutusu.innerHTML = "ℹ️ Oyun tamamlandı (Çevrimdışı mod).";
+            }
+        }
+    }
+
+    kelimeleriYukle();
+</script>
+
+</body>
+</html>
