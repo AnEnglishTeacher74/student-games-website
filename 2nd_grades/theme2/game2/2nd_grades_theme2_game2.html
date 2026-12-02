@@ -733,22 +733,25 @@
         } catch (e) {}
     }
 
+
     function dosyaVaryasyonlariniOlustur(kelime) {
         const temiz = kelime.trim().toLowerCase();
         const altCizgi = temiz.replace(/\s+/g, "_");
         const tire = temiz.replace(/\s+/g, "-");
         const birlesik = temiz.replace(/\s+/g, "");
         const tabanlar = Array.from(new Set([temiz, altCizgi, tire, birlesik]));
-        const uzantilar = ["jfif", "png", "jpg", "jpeg", "webp"];
+        const uzantilar = ["png", "jpg", "jpeg", "jfif", "webp"];
         const adaylar = [];
 
         tabanlar.forEach(t => {
+            const kodluTaban = encodeURIComponent(t);
             uzantilar.forEach(uz => {
-                adaylar.push(`resimler/${t}.${uz}`);
+                adaylar.push(`resimler/${kodluTaban}.${uz}`);
             });
         });
         return adaylar;
     }
+    
 
     function esyaSvgUret(kelime) {
         const k = kelime.toLowerCase();
@@ -783,24 +786,29 @@
         kutuEl.innerHTML = yedekSvg;
 
         let idx = 0;
+        let yuklendi = false;
         const img = document.createElement("img");
         img.alt = kelime;
 
+        img.onload = () => {
+            if (yuklendi) return;
+            yuklendi = true;
+            kutuEl.innerHTML = "";
+            kutuEl.appendChild(img);
+        };
+
+        img.onerror = () => {
+            if (yuklendi) return;
+            deneSonraki();
+        };
+
         function deneSonraki() {
-            if (!kutuEl.isConnected) return;
+            if (yuklendi) return;
             if (idx >= adaylar.length) return;
             img.src = adaylar[idx++];
         }
 
-        img.onload = () => {
-            if (!kutuEl.isConnected) return;
-            kutuEl.innerHTML = "";
-            kutuEl.appendChild(img);
-        };
-        img.onerror = () => {
-            console.warn("Yüklenemeyen resim yolu:", img.src);
-            deneSonraki();
-        };
+        deneSonraki();
     }
 
     function arabaKonumunuGuncelle() {
