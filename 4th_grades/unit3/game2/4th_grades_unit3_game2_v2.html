@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Brainy Smurf Adventure - 4th Grade</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 12px;
+        }
+
+        .kart {
+            background: white;
+            width: 100%;
+            max-width: 760px;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .input-grup {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .input-grup label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .input-grup input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            user-select: text;
+        }
+        .input-grup input:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.12s, background-color 0.2s, opacity 0.2s;
+            margin: 4px;
+            touch-action: manipulation;
+        }
+        .btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+        .btn-basla {
+            background-color: #2563eb;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px;
+            font-size: 17px;
+        }
+        .btn-basla:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+        .btn-anasayfa {
+            background-color: #64748b;
+            color: white;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .btn-anasayfa:hover {
+            background-color: #475569;
+        }
+        .btn-ses {
+            background-color: #f59e0b;
+            color: white;
+            font-size: 15px;
+            padding: 10px 16px;
+        }
+        .btn-ses:hover:not(:disabled) {
+            background-color: #d97706;
+        }
+
+        .ust-bilgi {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .sure-rozet {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+        }
+        .can-rozet {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .cikis-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: #f1f5f9;
+        }
+
+        .hedef-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 10px 16px;
+            margin-bottom: 12px;
+        }
+        .hedef-yazi-kutu {
+            text-align: left;
+        }
+        .hedef-etiket {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #3b82f6;
+        }
+        .hedef-durum {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.25;
+        }
+
+        .macera-sahne {
+            position: relative;
+            width: 100%;
+            height: 315px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid #334155;
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 64%, #86efac 64%, #4ade80 100%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.14);
+            transition: background 0.45s ease;
+        }
+
+        .macera-sahne.kamp-modu {
+            background: linear-gradient(180deg, #1e293b 0%, #334155 60%, #3f6212 60%, #365314 100%);
+        }
+
+        .bulut {
+            position: absolute;
+            top: 22px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 999px;
+            height: 26px;
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+        }
+        .bulut::before, .bulut::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+        }
+        .bulut-1 {
+            width: 78px;
+            left: 12%;
+            animation: bulutKay 18s linear infinite;
+        }
+        .bulut-1::before { width: 36px; height: 36px; top: -16px; left: 12px; }
+        .bulut-1::after { width: 28px; height: 28px; top: -10px; left: 38px; }
+
+        .bulut-2 {
+            width: 64px;
+            top: 46px;
+            left: 62%;
+            animation: bulutKay 24s linear infinite;
+        }
+        .bulut-2::before { width: 30px; height: 30px; top: -14px; left: 10px; }
+        .bulut-2::after { width: 24px; height: 24px; top: -9px; left: 30px; }
+
+        @keyframes bulutKay {
+            0% { transform: translateX(-40px); }
+            50% { transform: translateX(35px); }
+            100% { transform: translateX(-40px); }
+        }
+
+        .zemin-serit {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 112px;
+            background: linear-gradient(180deg, #4ade80 0%, #22c55e 28%, #a16207 28%, #78350f 100%);
+            border-top: 3px solid #15803d;
+            z-index: 2;
+        }
+
+        /* Özel Sahne Katmanları */
+        .ozel-katman {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 3;
+            transition: opacity 0.35s ease;
+        }
+        .ozel-katman.aktif {
+            opacity: 1;
+        }
+
+        .ates-alev {
+            animation: alevTitresim 0.28s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+        }
+        @keyframes alevTitresim {
+            0% { transform: scale(0.95) rotate(-2deg); }
+            100% { transform: scale(1.06) rotate(2deg); }
+        }
+
+        .su-yuzey-on {
+            position: absolute;
+            left: 36%;
+            right: 4%;
+            bottom: 42px;
+            height: 58px;
+            background: linear-gradient(180deg, rgba(14, 165, 233, 0.72), rgba(2, 132, 199, 0.92));
+            border-top: 4px solid #e0f2fe;
+            border-radius: 14px 14px 8px 8px;
+            z-index: 8;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            overflow: hidden;
+        }
+        .su-yuzey-on.aktif {
+            opacity: 1;
+        }
+        .su-yuzey-on::after {
+            content: "";
+            position: absolute;
+            inset: 8px 12px auto 12px;
+            height: 8px;
+            border-top: 3px dashed rgba(255,255,255,0.75);
+            animation: dalgaKay 1.2s linear infinite;
+        }
+        @keyframes dalgaKay {
+            0% { transform: translateX(-12px); }
+            100% { transform: translateX(12px); }
+        }
+
+        /* Karakter */
+        .karakter-kutu {
+            position: absolute;
+            bottom: 72px;
+            left: 20%;
+            width: 78px;
+            height: 96px;
+            transform: translateX(-50%);
+            z-index: 7;
+            transition: left 0.7s ease, bottom 0.55s ease, transform 0.45s ease, opacity 0.3s ease;
+            filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.25));
+        }
+
+        .karakter-kutu svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .karakter-kutu.kosuyor svg {
+            animation: kosuZiplama 0.32s ease-in-out infinite;
+        }
+        @keyframes kosuZiplama {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+
+        .karakter-kutu.hizli-kosuyor svg {
+            animation: hizliKosu 0.19s ease-in-out infinite;
+        }
+        @keyframes hizliKosu {
+            0%, 100% { transform: translateY(0px) rotate(8deg); }
+            50% { transform: translateY(-10px) rotate(13deg); }
+        }
+
+        /* Yüzme: Yatay pozisyonda suyun içinde kulaç */
+        .karakter-kutu.aksiyon-yuzme {
+            bottom: 52px;
+            z-index: 6;
+            transition: left 1.65s linear, bottom 0.45s ease, transform 0.4s ease;
+        }
+        .karakter-kutu.aksiyon-yuzme svg {
+            animation: kulacYuzme 0.48s ease-in-out infinite alternate;
+        }
+        @keyframes kulacYuzme {
+            0% { transform: rotate(74deg) translateY(-3px); }
+            100% { transform: rotate(86deg) translateY(4px); }
+        }
+
+        /* Dalma: Baş aşağı suyun dibine dalış */
+        .karakter-kutu.aksiyon-dalma {
+            z-index: 6;
+            transition: left 0.85s ease-in-out, bottom 0.85s ease-in-out, transform 0.6s ease;
+        }
+        .karakter-kutu.aksiyon-dalma svg {
+            transform: rotate(135deg);
+        }
+
+        /* Uçma: Paraşütle gökyüzünde süzülme */
+        .karakter-kutu.aksiyon-ucma {
+            transition: left 1.75s ease-in-out, bottom 1.55s ease-in-out, transform 0.4s ease;
+        }
+        .karakter-kutu.aksiyon-ucma svg {
+            animation: parasutSalinim 0.75s ease-in-out infinite alternate;
+        }
+        @keyframes parasutSalinim {
+            0% { transform: rotate(-6deg) translateY(0px); }
+            100% { transform: rotate(6deg) translateY(-6px); }
+        }
+
+        /* Tırmanma: Gövdeye yapışık yukarı tırmanış */
+        .karakter-kutu.aksiyon-tirmanma {
+            transition: left 0.45s ease, bottom 1.45s ease-in-out;
+        }
+        .karakter-kutu.aksiyon-tirmanma svg {
+            animation: tirmanmaHareket 0.28s ease-in-out infinite alternate;
+        }
+        @keyframes tirmanmaHareket {
+            0% { transform: rotate(-7deg) scaleX(0.95); }
+            100% { transform: rotate(7deg) scaleX(1.03); }
+        }
+
+        /* Zıplama: Parabolik sıçrama */
+        .karakter-kutu.aksiyon-ziplama {
+            transition: left 0.55s linear, bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .karakter-kutu.aksiyon-ziplama svg {
+            transform: rotate(-10deg) scale(1.05);
+        }
+
+        /* Dans & Müzik */
+        .karakter-kutu.aksiyon-dans svg {
+            animation: karakterDans 0.4s ease-in-out infinite alternate;
+        }
+        @keyframes karakterDans {
+            0% { transform: translateY(0px) rotate(-11deg) scale(1.03); }
+            100% { transform: translateY(-9px) rotate(11deg) scale(1.03); }
+        }
+
+        .karakter-kutu.aksiyon-calma svg {
+            animation: muzikCalma 0.35s ease-in-out infinite alternate;
+        }
+        @keyframes muzikCalma {
+            0% { transform: rotate(-5deg) translateY(0px); }
+            100% { transform: rotate(5deg) translateY(-4px); }
+        }
+
+        .karakter-kutu.hasar-titreme {
+            animation: hasarSallanti 0.38s ease;
+        }
+        @keyframes hasarSallanti {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(calc(-50% - 8px)) rotate(-7deg); }
+            75% { transform: translateX(calc(-50% + 8px)) rotate(7deg); }
+        }
+
+        /* Engel / Nesne Kutusu */
+        .engel-kutu {
+            position: absolute;
+            bottom: 64px;
+            left: 66%;
+            width: 158px;
+            height: 126px;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: left 0.7s ease, bottom 0.55s ease, opacity 0.35s ease, transform 0.45s ease;
+            filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.22));
+        }
+
+        .engel-kutu img,
+        .engel-kutu svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            overflow: visible;
+        }
+
+        /* Zıplayan top efekti (catch sahnesi için) */
+        .top-ziplayan svg {
+            animation: topSekme 0.42s ease-in-out infinite alternate;
+        }
+        @keyframes topSekme {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-22px); }
+        }
+
+        /* Dans Partneri */
+        .dans-partner-kutu {
+            position: absolute;
+            bottom: 70px;
+            left: 76%;
+            width: 116px;
+            height: 92px;
+            transform: translateX(-50%);
+            z-index: 5;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .dans-partner-kutu.aktif {
+            opacity: 1;
+        }
+        .dans-partner-kutu.dans-ediyor svg {
+            animation: partnerDans 0.4s ease-in-out infinite alternate;
+        }
+        @keyframes partnerDans {
+            0% { transform: translateY(0px) rotate(9deg); }
+            100% { transform: translateY(-9px) rotate(-9deg); }
+        }
+
+        /* Arkadan Kovalayan Ayı */
+        .ayi-kovalamaca {
+            position: absolute;
+            bottom: 68px;
+            left: -110px;
+            width: 96px;
+            height: 82px;
+            z-index: 6;
+            opacity: 0;
+            transition: left 0.8s ease, opacity 0.25s ease;
+            filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.28));
+        }
+        .ayi-kovalamaca.aktif {
+            opacity: 1;
+            left: 16%;
+        }
+        .ayi-kovalamaca.kosuyor svg {
+            animation: ayiKosu 0.26s ease-in-out infinite alternate;
+        }
+        @keyframes ayiKosu {
+            0% { transform: translateY(0px) rotate(-4deg); }
+            100% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        /* Uçuşan Müzik Notaları (sing & guitar için) */
+        .nota-efekt {
+            position: absolute;
+            left: 48%;
+            bottom: 145px;
+            width: 120px;
+            height: 90px;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 9;
+        }
+        .nota-efekt.aktif {
+            opacity: 1;
+        }
+        .nota-1 {
+            animation: notaYuksel 1.2s ease-out infinite;
+        }
+        .nota-2 {
+            animation: notaYuksel 1.2s ease-out 0.45s infinite;
+        }
+        @keyframes notaYuksel {
+            0% { transform: translate(0, 12px) scale(0.8); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translate(18px, -38px) scale(1.15); opacity: 0; }
+        }
+
+        /* Seçenek Butonları */
+        .secenek-alani {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .secenek-btn {
+            background: #f8fafc;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 12px 10px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            cursor: pointer;
+            transition: transform 0.12s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
+            touch-action: manipulation;
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .secenek-btn:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .secenek-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .secenek-btn.dogru {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
+            opacity: 1;
+        }
+        .secenek-btn.yanlis {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #991b1b;
+            opacity: 1;
+        }
+
+        .mesaj {
+            font-weight: bold;
+            font-size: 15.5px;
+            min-height: 24px;
+            margin: 12px 0 2px 0;
+            color: #334155;
+        }
+
+        .yildiz-kutusu {
+            font-size: 52px;
+            margin: 14px 0;
+            letter-spacing: 8px;
+            animation: popIn 0.5s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .kayit-bilgi {
+            font-size: 13px;
+            color: #15803d;
+            background: #dcfce7;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid #86efac;
+        }
+        .gizli { display: none; }
+
+        @media (max-width: 600px) {
+            .kart { padding: 16px; }
+            .macera-sahne { height: 280px; }
+            .secenek-alani { grid-template-columns: 1fr; gap: 8px; }
+            .secenek-btn { min-height: 52px; font-size: 15px; }
+            .engel-kutu { width: 126px; height: 102px; }
+            .karakter-kutu { width: 68px; height: 84px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="kart">
+    <div id="girisEkrani">
+        <h2>🧙‍♂️ Brainy Smurf Adventure</h2>
+        <p style="color: #64748b; margin-bottom: 16px;">4. Sınıf (3. Ünite) — Gözlüklü Karakterle Engelleri Geç ve Doğru "You can ..." Cümlesini Seç!</p>
+        <div class="input-grup">
+            <label for="ogrenciAd">Adın ve Soyadın:</label>
+            <input type="text" id="ogrenciAd" placeholder="Örn: Ali Demir" onkeydown="enterKontrol(event)">
+        </div>
+        <div class="input-grup">
+            <label for="ogrenciSinif">Sınıfın:</label>
+            <input type="text" id="ogrenciSinif" placeholder="Örn: 4-A" onkeydown="enterKontrol(event)">
+        </div>
+        <button id="baslaBtn" type="button" class="btn btn-basla" onclick="oyunuBaslat()">Başla ▶</button>
+        <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
+    </div>
+
+    <div id="oyunEkrani" class="gizli">
+        <div class="ust-bilgi">
+            <span id="oyuncuBilgi">Öğrenci: -</span>
+            <span>Sahne: <strong id="sahneNo">1</strong> / <strong id="toplamSahne">18</strong></span>
+            <span>Puan: <strong id="puan">0</strong></span>
+            <span id="canGosterge" class="can-rozet">❤️❤️❤️❤️</span>
+            <span id="sureGosterge" class="sure-rozet">0 sn</span>
+            <a href="https://anenglishteacher74.github.io/student-games-website/" class="cikis-link">🏠 Ana Sayfa</a>
+        </div>
+
+        <div class="hedef-panel">
+            <div class="hedef-yazi-kutu">
+                <div class="hedef-etiket">Macera Durumu / Adventure Situation</div>
+                <div id="hedefDurum" class="hedef-durum">Karakter koşuyor...</div>
+            </div>
+            <button id="sesBtn" type="button" class="btn btn-ses" onclick="mevcutCevabiDinle()" title="Doğru Cümleyi Dinle">🔊 Listen</button>
+        </div>
+
+        <div id="maceraSahne" class="macera-sahne">
+            <div class="bulut bulut-1"></div>
+            <div class="bulut bulut-2"></div>
+
+            <!-- Kamp Ateşi & Tavuk Sahnesi (cook) -->
+            <div id="kampKatman" class="ozel-katman">
+                <svg viewBox="0 0 760 315" width="100%" height="100%">
+                    <polygon points="85,202 162,124 238,202" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+                    <polygon points="142,202 162,162 182,202" fill="#451a03"/>
+                    <line x1="355" y1="220" x2="465" y2="152" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="455" y1="220" x2="345" y2="152" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="325" y1="166" x2="495" y2="184" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+                    <ellipse cx="410" cy="175" rx="22" ry="13" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                    <circle cx="432" cy="172" r="6" fill="#b45309"/>
+                    <circle cx="388" cy="178" r="6" fill="#b45309"/>
+                    <g class="ates-alev">
+                        <path d="M386,220 Q395,188 410,182 Q425,190 434,220 Z" fill="#f59e0b"/>
+                        <path d="M396,220 Q405,198 410,193 Q418,200 424,220 Z" fill="#fef08a"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Yapboz Masası Sahnesi (do puzzles) -->
+            <div id="puzzleKatman" class="ozel-katman">
+                <svg viewBox="0 0 760 315" width="100%" height="100%">
+                    <!-- Ahşap Masa -->
+                    <rect x="365" y="176" width="155" height="12" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                    <rect x="382" y="188" width="12" height="54" fill="#92400e"/>
+                    <rect x="492" y="188" width="12" height="54" fill="#92400e"/>
+                    <!-- Masadaki Yapboz Tahtası ve Birleşen Parçalar -->
+                    <rect x="392" y="156" width="98" height="20" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <rect x="398" y="160" width="20" height="12" fill="#38bdf8"/>
+                    <rect x="420" y="160" width="20" height="12" fill="#facc15"/>
+                    <rect x="442" y="160" width="20" height="12" fill="#4ade80"/>
+                    <rect x="464" y="160" width="20" height="12" fill="#f472b6"/>
+                </svg>
+            </div>
+
+            <!-- Uçuşan Müzik Notaları -->
+            <div id="notaEfekt" class="nota-efekt">
+                <svg viewBox="0 0 120 90" width="100%" height="100%">
+                    <g class="nota-1">
+                        <circle cx="30" cy="64" r="6" fill="#f59e0b"/>
+                        <path d="M35,64 L35,40 L48,36 L48,45" fill="none" stroke="#f59e0b" stroke-width="3"/>
+                    </g>
+                    <g class="nota-2">
+                        <circle cx="72" cy="58" r="6" fill="#ec4899"/>
+                        <path d="M77,58 L77,34 L90,30 L90,39" fill="none" stroke="#ec4899" stroke-width="3"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Arkadan Kovalayan Ayı -->
+            <div id="ayiKutu" class="ayi-kovalamaca">
+                <svg viewBox="0 0 130 105">
+                    <circle cx="36" cy="28" r="11" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+                    <circle cx="74" cy="28" r="11" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+                    <ellipse cx="56" cy="64" rx="35" ry="24" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                    <circle cx="82" cy="42" r="22" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                    <ellipse cx="92" cy="46" rx="10" ry="8" fill="#d97706"/>
+                    <circle cx="96" cy="43" r="3" fill="#1e293b"/>
+                    <circle cx="78" cy="37" r="3.5" fill="#1e293b"/>
+                    <!-- Açık ağız ve dişler -->
+                    <path d="M84,52 Q92,60 100,52" fill="#dc2626" stroke="#451a03" stroke-width="2"/>
+                    <rect x="30" y="80" width="12" height="15" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                    <rect x="66" y="80" width="12" height="15" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <!-- Ana Karakter (Gözlüklü Mavi Karakter + Dinamik Aksesuar Katmanları) -->
+            <div id="karakterKutu" class="karakter-kutu kosuyor">
+                <svg viewBox="0 0 120 130">
+                    <!-- Paraşüt Aksesuarı (fly aksiyonunda açılır) -->
+                    <g id="karakterParasut" style="display:none;">
+                        <path d="M12,-8 Q60,-52 108,-8 Z" fill="#f97316" stroke="#9a3412" stroke-width="3"/>
+                        <path d="M36,-8 Q60,-46 84,-8 Z" fill="#facc15"/>
+                        <line x1="16" y1="-8" x2="44" y2="44" stroke="#475569" stroke-width="2"/>
+                        <line x1="104" y1="-8" x2="76" y2="44" stroke="#475569" stroke-width="2"/>
+                        <line x1="60" y1="-8" x2="60" y2="42" stroke="#475569" stroke-width="2"/>
+                    </g>
+
+                    <!-- Başın Üstünde Taşınan Sandık (carry aksiyonunda açılır) -->
+                    <g id="karakterSandik" style="display:none;">
+                        <rect x="24" y="-22" width="72" height="36" rx="6" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+                        <line x1="24" y1="-4" x2="96" y2="-4" stroke="#92400e" stroke-width="2.5"/>
+                        <rect x="52" y="-10" width="16" height="12" rx="2" fill="#fde047" stroke="#92400e" stroke-width="2"/>
+                    </g>
+
+                    <!-- Beyaz Şapka -->
+                    <path d="M32,48 Q36,14 62,14 Q88,14 90,48 Z" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+                    <ellipse cx="61" cy="48" rx="34" ry="7" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+
+                    <!-- Mavi Yüz ve Gözlük -->
+                    <circle cx="60" cy="64" r="18" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+                    <circle cx="54" cy="62" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="68" cy="62" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <line x1="60.5" y1="62" x2="61.5" y2="62" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="55" cy="62" r="2.2" fill="#0f172a"/>
+                    <circle cx="67" cy="62" r="2.2" fill="#0f172a"/>
+                    <path d="M54,72 Q60,77 66,72" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Gövde -->
+                    <rect x="44" y="81" width="32" height="22" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                    <line x1="44" y1="90" x2="76" y2="90" stroke="#cbd5e1" stroke-width="2"/>
+
+                    <!-- Normal Kollar -->
+                    <g id="normalKollar">
+                        <path d="M44,86 L30,96 M76,86 L90,94" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Yukarı Kaldırılmış Kollar (carry için) -->
+                    <g id="yukariKollar" style="display:none;">
+                        <path d="M44,84 L32,16 M76,84 L88,16" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Bacaklar -->
+                    <path d="M52,103 L46,119 M68,103 L74,119" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
+
+                    <!-- Elde Gitar Aksesuarı (play the guitar için) -->
+                    <g id="karakterGitar" style="display:none;">
+                        <rect x="68" y="76" width="34" height="7" rx="3" transform="rotate(-18 68 76)" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                        <circle cx="62" cy="91" r="12" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                        <circle cx="51" cy="95" r="9" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                        <circle cx="60" cy="92" r="3.5" fill="#451a03"/>
+                    </g>
+
+                    <!-- Elde Mikrofon Aksesuarı (sing için) -->
+                    <g id="karakterMikrofon" style="display:none;">
+                        <rect x="86" y="76" width="5" height="18" rx="2" transform="rotate(20 86 76)" fill="#334155"/>
+                        <circle cx="91" cy="72" r="6.5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Su Üstü Dalga Katmanı (swim / dive su içinde yüzme hissi için) -->
+            <div id="suYuzeyOn" class="su-yuzey-on"></div>
+
+            <!-- Engel / Nesne Kutusu -->
+            <div id="engelKutu" class="engel-kutu"></div>
+
+            <!-- Dans Partneri -->
+            <div id="dansPartnerKutu" class="dans-partner-kutu">
+                <svg viewBox="0 0 130 105">
+                    <path d="M38,34 Q42,6 66,6 Q90,6 92,34 Z" fill="#f472b6" stroke="#1e293b" stroke-width="2.8"/>
+                    <ellipse cx="65" cy="34" rx="30" ry="6" fill="#fbcfe8" stroke="#1e293b" stroke-width="2.2"/>
+                    <circle cx="65" cy="48" r="16" fill="#38bdf8" stroke="#0369a1" stroke-width="2.8"/>
+                    <circle cx="60" cy="46" r="2.5" fill="#0f172a"/>
+                    <circle cx="70" cy="46" r="2.5" fill="#0f172a"/>
+                    <path d="M59,54 Q65,59 71,54" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round"/>
+                    <rect x="51" y="64" width="28" height="19" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="2.3"/>
+                    <path d="M51,69 L32,54 M79,69 L98,54" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M58,83 L48,99 M72,83 L84,97" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="24" cy="32" r="4.5" fill="#f59e0b"/>
+                    <path d="M28.5,32 L28.5,18 L38,15 L38,22" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                </svg>
+            </div>
+
+            <div class="zemin-serit"></div>
+        </div>
+
+        <div id="mesajAlani" class="mesaj">Karakter sağa doğru koşuyor...</div>
+
+        <div id="secenekAlani" class="secenek-alani">
+            <button type="button" class="secenek-btn" disabled>You can ...</button>
+            <button type="button" class="secenek-btn" disabled>You can ...</button>
+            <button type="button" class="secenek-btn" disabled>You can ...</button>
+        </div>
+    </div>
+
+    <div id="sonucEkrani" class="gizli">
+        <h2>🎉 Macera Tamamlandı!</h2>
+        <div id="yildizAlani" class="yildiz-kutusu"></div>
+        <p id="sonucMetni" style="font-size: 18px; line-height: 1.6; color: #334155;"></p>
+        <div id="kayitDurumu" class="kayit-bilgi">Sonucun öğretmenine gönderiliyor...</div>
+        <button type="button" class="btn btn-basla" onclick="location.reload()">Tekrar Oyna ↻</button>
+        <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
+    </div>
+</div>
+
+<script>
+    const OYUNUN_ADI = "Brainy Smurf Adventure 4. sınıf";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzH1gudYaYuoip_UYOTXQJVUwyXjhoOMm5SlYlvxyzmLz7xg3bp1A3PkX9nNJLlSk4/exec";
+
+    const VARSAYILAN_EYLEMLER = [
+        "climb", "fly", "swim", "dive", "run", "jump",
+        "dance", "sing", "cook", "carry", "catch", "drive",
+        "ride a bike", "ride a horse", "play football",
+        "play the guitar", "play the piano", "do puzzles"
+    ];
+
+    const MAKSIMUM_CAN = 4;
+    const DOGRU_PUAN = 10;
+    const YANLIS_CEZASI = 5;
+
+    let eylemListesi = [...VARSAYILAN_EYLEMLER];
+    let mevcutSahneIndex = 0;
+    let aktifDogruEylem = "";
+    let puan = 0;
+    let kalanCan = MAKSIMUM_CAN;
+    let gecenSaniye = 0;
+    let sureZamanlayici = null;
+    let kosuZamanlayici = null;
+    let duraklamaZamanlayici = null;
+    let gecisZamanlayici = null;
+    let oyunAktif = false;
+    let secimBekleniyor = false;
+    let ogrenciAdi = "";
+    let ogrenciSinifi = "";
+
+    let aktifSes = null;
+    let sesBaglami = null;
+    let hazirSesler = [];
+
+    const SAHNE_ACIKLAMALARI = {
+        "climb": "Önünde yüksek bir ağaç var!",
+        "fly": "Önünde derin bir uçurum ve paraşüt var!",
+        "swim": "Önünde geniş bir nehir var!",
+        "dive": "Önünde derin ve berrak bir su var!",
+        "run": "Arkasından bir ayı koşarak geliyor!",
+        "jump": "Önünde geniş bir hendek var!",
+        "dance": "Karşında neşeli dansçılar var!",
+        "sing": "Önünde sahne mikrofonu var!",
+        "cook": "Önünde bir tavuk ve kamp ateşi var!",
+        "carry": "Yolun ortasında ağır bir sandık var!",
+        "catch": "Sağ taraftan zıplayarak bir top geliyor!",
+        "drive": "Önünde bir araba duruyor!",
+        "ride a bike": "Önünde bir bisiklet var!",
+        "ride a horse": "Önünde güzel bir at duruyor!",
+        "play football": "Ayağının hemen önünde bir futbol topu var!",
+        "play the guitar": "Önünde bir gitar var!",
+        "play the piano": "Önünde bir piyano var!",
+        "do puzzles": "Önünde karışık yapboz parçaları var!"
+    };
+
+    function sureyiBicimlendir(toplamSn) {
+        if (toplamSn < 60) {
+            return `${toplamSn} sn`;
+        }
+        const dk = Math.floor(toplamSn / 60);
+        const sn = toplamSn % 60;
+        const snYazi = String(sn).padStart(2, "0");
+        return `${dk} dk ${snYazi} sn`;
+    }
+
+    function sureSayaciniGuncelle() {
+        const el = document.getElementById("sureGosterge");
+        if (el) el.innerText = sureyiBicimlendir(gecenSaniye);
+    }
+
+    function sureSayaciniBaslat() {
+        sureSayaciniDurdur();
+        sureSayaciniGuncelle();
+        sureZamanlayici = setInterval(() => {
+            if (!oyunAktif) return;
+            gecenSaniye++;
+            sureSayaciniGuncelle();
+        }, 1000);
+    }
+
+    function sureSayaciniDurdur() {
+        if (sureZamanlayici) {
+            clearInterval(sureZamanlayici);
+            sureZamanlayici = null;
+        }
+    }
+
+    function zamanlayicilariTemizle() {
+        if (kosuZamanlayici) {
+            clearTimeout(kosuZamanlayici);
+            kosuZamanlayici = null;
+        }
+        if (duraklamaZamanlayici) {
+            clearTimeout(duraklamaZamanlayici);
+            duraklamaZamanlayici = null;
+        }
+        if (gecisZamanlayici) {
+            clearTimeout(gecisZamanlayici);
+            gecisZamanlayici = null;
+        }
+    }
+
+    function canGostergesiniGuncelle() {
+        const el = document.getElementById("canGosterge");
+        if (el) {
+            el.innerText = "❤️".repeat(Math.max(0, kalanCan)) + "🖤".repeat(Math.max(0, MAKSIMUM_CAN - kalanCan));
+        }
+    }
+
+    function puanGostergesiniGuncelle() {
+        const el = document.getElementById("puan");
+        if (el) el.innerText = puan;
+    }
+
+    function sesBaglaminiHazirla() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!sesBaglami) sesBaglami = new AudioCtx();
+            if (sesBaglami.state === "suspended") sesBaglami.resume().catch(() => {});
+            return sesBaglami;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function tarayiciSesleriniYukle() {
+        try {
+            if (!("speechSynthesis" in window)) return;
+            hazirSesler = window.speechSynthesis.getVoices() || [];
+        } catch (err) {}
+    }
+
+    if ("speechSynthesis" in window) {
+        tarayiciSesleriniYukle();
+        window.speechSynthesis.onvoiceschanged = tarayiciSesleriniYukle;
+    }
+
+    function satirTemizle(hamSatir) {
+        return hamSatir
+            .replace(/\r/g, "")
+            .trim()
+            .replace(/^\d+[\-\.\)]\s*/, "")
+            .replace(/[.!?]+$/, "")
+            .trim()
+            .toLowerCase();
+    }
+
+    async function eylemleriYukle() {
+        const baslaBtn = document.getElementById("baslaBtn");
+        if (baslaBtn) {
+            baslaBtn.disabled = true;
+            baslaBtn.innerText = "Sahneler yükleniyor...";
+        }
+
+        try {
+            const yanit = await fetch("sentences.txt", { cache: "no-store" });
+            if (!yanit.ok) {
+                throw new Error("sentences.txt bulunamadı");
+            }
+
+            const metin = await yanit.text();
+            const satirlar = metin
+                .split("\n")
+                .join(",")
+                .split(",")
+                .map(satirTemizle)
+                .filter(s => s.length > 0);
+
+            if (satirlar.length > 0) {
+                eylemListesi = Array.from(new Set(satirlar));
+            } else {
+                eylemListesi = [...VARSAYILAN_EYLEMLER];
+            }
+        } catch (err) {
+            eylemListesi = [...VARSAYILAN_EYLEMLER];
+        } finally {
+            const toplamEl = document.getElementById("toplamSahne");
+            if (toplamEl) toplamEl.innerText = eylemListesi.length;
+
+            if (baslaBtn) {
+                baslaBtn.disabled = false;
+                baslaBtn.innerText = "Başla ▶";
+            }
+        }
+    }
+
+    function enterKontrol(e) {
+        if (e && e.key === "Enter") {
+            e.preventDefault();
+            oyunuBaslat();
+        }
+    }
+
+    function diziyiKaristir(dizi) {
+        const kopya = [...dizi];
+        for (let i = kopya.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
+        }
+        return kopya;
+    }
+
+    function youCanCumlesiYap(eylem) {
+        const temiz = eylem.trim().toLowerCase().replace(/^you can\s+/i, "").replace(/[.!?]+$/, "").trim();
+        return `You can ${temiz}.`;
+    }
+
+    function sesAdaylariniSiraylaCal(adayYollar, yedekMetin) {
+        try {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.resume();
+            }
+        } catch (err) {}
+
+        try {
+            if (aktifSes) {
+                aktifSes.pause();
+                aktifSes.currentTime = 0;
+            }
+        } catch (err) {}
+
+        let yedekCalindi = false;
+        const yedekOku = () => {
+            if (yedekCalindi || !yedekMetin) return;
+            yedekCalindi = true;
+            tarayiciSesiyleOku(yedekMetin);
+        };
+
+        let idx = 0;
+        function deneSonraki() {
+            if (idx >= adayYollar.length) {
+                yedekOku();
+                return;
+            }
+            const yol = adayYollar[idx++];
+            try {
+                const sesDosyasi = new Audio(yol);
+                sesDosyasi.playsInline = true;
+                aktifSes = sesDosyasi;
+
+                sesDosyasi.onerror = deneSonraki;
+                const oynatPromise = sesDosyasi.play();
+                if (oynatPromise && typeof oynatPromise.catch === "function") {
+                    oynatPromise.catch(deneSonraki);
+                }
+            } catch (err) {
+                deneSonraki();
+            }
+        }
+
+        deneSonraki();
+    }
+
+    function cumleyiSeslendir(eylem) {
+        if (!eylem) return;
+        const cumle = youCanCumlesiYap(eylem);
+        const adaylar = [];
+
+        [eylem, cumle].forEach(ifade => {
+            const kodlu = encodeURIComponent(ifade.toLowerCase());
+            const altCizgi = encodeURIComponent(ifade.toLowerCase().split(" ").join("_"));
+            adaylar.push(`sesler/${kodlu}.mp3`, `sesler/${altCizgi}.mp3`);
+        });
+
+        sesAdaylariniSiraylaCal(Array.from(new Set(adaylar)), cumle);
+    }
+
+    function mevcutCevabiDinle() {
+        sesBaglaminiHazirla();
+        if (!aktifDogruEylem) return;
+        cumleyiSeslendir(aktifDogruEylem);
+    }
+
+    function tarayiciSesiyleOku(metinStr) {
+        try {
+            if (!("speechSynthesis" in window)) return;
+            tarayiciSesleriniYukle();
+            window.speechSynthesis.resume();
+
+            const metin = new SpeechSynthesisUtterance(metinStr);
+            metin.lang = 'en-US';
+            metin.rate = 0.85;
+
+            const ingilizceSes = hazirSesler.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+            if (ingilizceSes) metin.voice = ingilizceSes;
+
+            setTimeout(() => {
+                try {
+                    window.speechSynthesis.speak(metin);
+                } catch (err) {}
+            }, 50);
+        } catch (err) {}
+    }
+
+    async function neseliDingCal(dogruMu) {
+        try {
+            const ctx = sesBaglaminiHazirla();
+            if (!ctx) return;
+            if (ctx.state === "suspended") await ctx.resume();
+
+            const simdi = ctx.currentTime;
+            if (dogruMu) {
+                const notalar = [659.25, 783.99, 1046.50];
+                notalar.forEach((frekans, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(frekans, simdi + i * 0.10);
+                    gain.gain.setValueAtTime(0.001, simdi + i * 0.10);
+                    gain.gain.exponentialRampToValueAtTime(0.32, simdi + i * 0.10 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, simdi + i * 0.10 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(simdi + i * 0.10);
+                    osc.stop(simdi + i * 0.10 + 0.48);
+                });
+            } else {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(250, simdi);
+                osc.frequency.exponentialRampToValueAtTime(185, simdi + 0.18);
+                gain.gain.setValueAtTime(0.001, simdi);
+                gain.gain.linearRampToValueAtTime(0.11, simdi + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, simdi + 0.22);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(simdi);
+                osc.stop(simdi + 0.23);
+            }
+        } catch (e) {}
+    }
+
+    function karakterAksesuarlariniSifirla() {
+        const parasut = document.getElementById("karakterParasut");
+        const sandik = document.getElementById("karakterSandik");
+        const gitar = document.getElementById("karakterGitar");
+        const mikrofon = document.getElementById("karakterMikrofon");
+        const normalKollar = document.getElementById("normalKollar");
+        const yukariKollar = document.getElementById("yukariKollar");
+
+        if (parasut) parasut.style.display = "none";
+        if (sandik) sandik.style.display = "none";
+        if (gitar) gitar.style.display = "none";
+        if (mikrofon) mikrofon.style.display = "none";
+        if (normalKollar) normalKollar.style.display = "inline";
+        if (yukariKollar) yukariKollar.style.display = "none";
+    }
+
+    function engelSvgUret(eylem) {
+        const k = eylem.trim().toLowerCase();
+        const cizimler = {
+            "swim": `<svg viewBox="0 0 240 140">
+                <path d="M8,66 Q45,50 82,66 T156,66 T232,66 L232,134 L8,134 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/>
+                <path d="M22,90 Q58,78 94,90 T166,90 T218,90" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/>
+                <path d="M36,110 Q72,100 108,110 T180,110" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+
+            "dive": `<svg viewBox="0 0 240 140">
+                <!-- Kayalık Tramplen + Derin Havuz -->
+                <path d="M8,134 L8,68 L54,68 L54,134 Z" fill="#64748b" stroke="#334155" stroke-width="3"/>
+                <path d="M54,74 Q98,60 142,74 T232,74 L232,134 L54,134 Z" fill="#0284c7" stroke="#0369a1" stroke-width="3"/>
+                <circle cx="112" cy="108" r="8" fill="#f97316"/>
+                <path d="M174,98 Q188,88 202,98 Q188,108 174,98 Z" fill="#facc15"/>
+                <path d="M74,90 Q110,80 146,90 T216,90" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+
+            "run": `<svg viewBox="0 0 220 140">
+                <path d="M20,116 L200,116" stroke="#92400e" stroke-width="5" stroke-linecap="round" stroke-dasharray="10,8"/>
+                <polygon points="168,72 192,84 168,96" fill="#f59e0b"/>
+                <rect x="144" y="80" width="26" height="8" rx="3" fill="#f59e0b"/>
+            </svg>`,
+
+            "fly": `<svg viewBox="0 0 260 160">
+                <!-- Yüksek Uçurum Kayası + Karşı Kıyı + Bekleyen Paraşüt -->
+                <path d="M8,154 L8,58 L92,58 L78,154 Z" fill="#78716c" stroke="#44403c" stroke-width="3"/>
+                <path d="M8,58 L92,58 L92,68 L8,68 Z" fill="#22c55e"/>
+                <path d="M92,126 Q140,144 198,126 L198,154 L82,154 Z" fill="#38bdf8" fill-opacity="0.5"/>
+                <path d="M196,154 L204,96 L254,96 L254,154 Z" fill="#78716c" stroke="#44403c" stroke-width="3"/>
+                <path d="M204,96 L254,96 L254,104 L204,104 Z" fill="#22c55e"/>
+                <!-- Uçurum kenarında duran paraşüt çantası -->
+                <path d="M52,36 Q72,14 92,36 Z" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/>
+                <rect x="65" y="38" width="14" height="16" rx="3" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+            </svg>`,
+
+            "climb": `<svg viewBox="0 0 220 175">
+                <!-- Uzun ve Kalın Gövdeli Ağaç -->
+                <rect x="92" y="68" width="36" height="102" rx="5" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                <path d="M104,95 L104,148 M116,85 L116,138" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="110" cy="48" r="42" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+                <circle cx="76" cy="60" r="28" fill="#16a34a" stroke="#15803d" stroke-width="2.5"/>
+                <circle cx="144" cy="60" r="28" fill="#16a34a" stroke="#15803d" stroke-width="2.5"/>
+                <circle cx="88" cy="44" r="5" fill="#ef4444"/>
+                <circle cx="132" cy="52" r="5" fill="#ef4444"/>
+            </svg>`,
+
+            "jump": `<svg viewBox="0 0 230 140">
+                <path d="M10,78 L76,78 L76,134 L10,134 Z" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+                <path d="M154,78 L220,78 L220,134 L154,134 Z" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+                <rect x="76" y="96" width="78" height="38" fill="#1e293b"/>
+                <path d="M84,64 Q115,32 146,64" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="5,4"/>
+            </svg>`,
+
+            "dance": `<svg viewBox="0 0 220 140">
+                <circle cx="62" cy="36" r="5" fill="#ec4899"/>
+                <path d="M67,36 L67,18 L78,15 L78,22" fill="none" stroke="#ec4899" stroke-width="3"/>
+                <circle cx="154" cy="42" r="5" fill="#f59e0b"/>
+                <path d="M159,42 L159,24 L170,21 L170,28" fill="none" stroke="#f59e0b" stroke-width="3"/>
+            </svg>`,
+
+            "sing": `<svg viewBox="0 0 220 140">
+                <rect x="98" y="48" width="8" height="66" rx="4" fill="#334155"/>
+                <rect x="84" y="110" width="36" height="7" rx="3" fill="#1e293b"/>
+                <circle cx="102" cy="42" r="10" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
+            </svg>`,
+
+            "cook": `<svg viewBox="0 0 220 140">
+                <ellipse cx="110" cy="88" rx="34" ry="22" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+                <circle cx="142" cy="82" r="9" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
+                <polygon points="150,82 162,78 158,88" fill="#facc15"/>
+            </svg>`,
+
+            "carry": `<svg viewBox="0 0 220 140">
+                <rect x="64" y="52" width="92" height="64" rx="8" fill="#f59e0b" stroke="#92400e" stroke-width="3.5"/>
+                <line x1="64" y1="84" x2="156" y2="84" stroke="#92400e" stroke-width="3"/>
+                <rect x="96" y="74" width="28" height="20" rx="3" fill="#fde047" stroke="#92400e" stroke-width="2.5"/>
+            </svg>`,
+
+            "catch": `<svg viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="26" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+                <polygon points="70,56 82,65 77,79 63,79 58,65" fill="#1e293b"/>
+                <line x1="70" y1="44" x2="70" y2="56" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="94" y1="62" x2="82" y2="65" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="46" y1="62" x2="58" y2="65" stroke="#1e293b" stroke-width="2.5"/>
+            </svg>`,
+
+            "drive": `<svg viewBox="0 0 240 145">
+                <rect x="28" y="62" width="176" height="40" rx="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+                <path d="M58,62 L80,32 L146,32 L168,62 Z" fill="#bae6fd" stroke="#1d4ed8" stroke-width="3"/>
+                <line x1="112" y1="32" x2="112" y2="62" stroke="#1d4ed8" stroke-width="3"/>
+                <circle cx="68" cy="102" r="17" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+                <circle cx="164" cy="102" r="17" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+                <rect x="196" y="74" width="10" height="10" rx="2" fill="#fde047"/>
+            </svg>`,
+
+            "ride a bike": `<svg viewBox="0 0 220 140">
+                <circle cx="62" cy="96" r="22" fill="none" stroke="#1e293b" stroke-width="5"/>
+                <circle cx="158" cy="96" r="22" fill="none" stroke="#1e293b" stroke-width="5"/>
+                <path d="M62,96 L104,96 L136,58 L94,58 Z M104,96 L94,58 M136,58 L158,96 M136,58 L128,44" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="86" y1="54" x2="102" y2="54" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>`,
+
+            "ride a horse": `<svg viewBox="0 0 240 155">
+                <!-- Daha detaylı, yeleli ve eyerli güzel at -->
+                <ellipse cx="106" cy="86" rx="46" ry="22" fill="#92400e" stroke="#451a03" stroke-width="3"/>
+                <!-- Eyer -->
+                <path d="M88,65 Q106,76 124,65 L120,82 L92,82 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+                <!-- Boyun ve Baş -->
+                <path d="M138,76 L156,36 L184,42 L178,58 L156,64 L146,86 Z" fill="#92400e" stroke="#451a03" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Yele -->
+                <path d="M136,70 Q140,46 154,34 Q146,48 144,72 Z" fill="#292524"/>
+                <!-- Kulak, Göz ve Burun -->
+                <polygon points="156,36 160,24 166,36" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+                <circle cx="166" cy="44" r="2.8" fill="#0f172a"/>
+                <circle cx="180" cy="49" r="2" fill="#451a03"/>
+                <!-- Bacaklar -->
+                <rect x="72" y="102" width="11" height="36" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+                <rect x="90" y="104" width="11" height="34" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                <rect x="122" y="104" width="11" height="34" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+                <rect x="138" y="102" width="11" height="36" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                <!-- Dalgalı Kuyruk -->
+                <path d="M60,82 Q36,88 42,118 Q52,106 62,92 Z" fill="#292524"/>
+            </svg>`,
+
+            "play football": `<svg viewBox="0 0 120 120">
+                <circle cx="60" cy="76" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+                <polygon points="60,64 70,72 66,84 54,84 50,72" fill="#1e293b"/>
+                <line x1="60" y1="52" x2="60" y2="64" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="82" y1="69" x2="70" y2="72" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="38" y1="69" x2="50" y2="72" stroke="#1e293b" stroke-width="2.5"/>
+            </svg>`,
+
+            "play the guitar": `<svg viewBox="0 0 220 140">
+                <rect x="128" y="24" width="12" height="54" rx="4" transform="rotate(35 134 51)" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+                <circle cx="90" cy="88" r="24" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+                <circle cx="74" cy="102" r="17" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                <circle cx="86" cy="91" r="7" fill="#451a03"/>
+            </svg>`,
+
+            "play the piano": `<svg viewBox="0 0 220 140">
+                <rect x="34" y="44" width="152" height="62" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                <rect x="42" y="66" width="136" height="32" rx="3" fill="#ffffff"/>
+                <rect x="56" y="66" width="10" height="19" fill="#0f172a"/>
+                <rect x="74" y="66" width="10" height="19" fill="#0f172a"/>
+                <rect x="106" y="66" width="10" height="19" fill="#0f172a"/>
+                <rect x="124" y="66" width="10" height="19" fill="#0f172a"/>
+                <rect x="142" y="66" width="10" height="19" fill="#0f172a"/>
+            </svg>`,
+
+            "do puzzles": `<svg viewBox="0 0 220 140">
+                <path d="M54,36 L94,36 L94,54 A8,8 0 0,1 94,70 L94,88 L76,88 A8,8 0 0,0 60,88 L54,88 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+                <path d="M104,44 L144,44 L144,62 A8,8 0 0,0 144,78 L144,96 L126,96 A8,8 0 0,1 110,96 L104,96 L104,78 A8,8 0 0,0 104,62 Z" fill="#facc15" stroke="#92400e" stroke-width="3"/>
+            </svg>`
+        };
+
+        if (cizimler[k]) return cizimler[k];
+        return `<svg viewBox="0 0 220 140"><rect x="30" y="25" width="160" height="90" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/><text x="110" y="76" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e293b">${k}</text></svg>`;
+    }
+
+    function engelGorseliniYerlestir(eylem) {
+        const engelKutu = document.getElementById("engelKutu");
+        if (!engelKutu) return;
+
+        const temiz = eylem.trim().toLowerCase();
+        const adaylar = [
+            `resimler/${encodeURIComponent(temiz)}.png`,
+            `resimler/${encodeURIComponent(temiz)}.jpg`,
+            `resimler/${encodeURIComponent(temiz)}.jpeg`,
+            `resimler/${encodeURIComponent(temiz)}.webp`
+        ];
+
+        engelKutu.innerHTML = engelSvgUret(temiz);
+
+        let idx = 0;
+        let yuklendi = false;
+        const img = document.createElement("img");
+        img.alt = temiz;
+
+        img.onload = () => {
+            if (yuklendi) return;
+            yuklendi = true;
+            engelKutu.innerHTML = "";
+            engelKutu.appendChild(img);
+        };
+
+        img.onerror = () => {
+            if (yuklendi) return;
+            if (idx < adaylar.length) {
+                img.src = adaylar[idx++];
+            }
+        };
+
+        img.src = adaylar[idx++];
+    }
+
+    function secenekleriHazirla(dogruEylem) {
+        const alan = document.getElementById("secenekAlani");
+        if (!alan) return;
+
+        const digerleri = eylemListesi.filter(e => e !== dogruEylem);
+        const karisikDiger = diziyiKaristir(digerleri);
+        const celdiriciler = karisikDiger.slice(0, 2);
+
+        while (celdiriciler.length < 2) {
+            const yedek = VARSAYILAN_EYLEMLER.find(v => v !== dogruEylem && !celdiriciler.includes(v)) || "jump";
+            celdiriciler.push(yedek);
+        }
+
+        const secenekEylemler = diziyiKaristir([dogruEylem, ...celdiriciler]);
+        alan.innerHTML = "";
+
+        secenekEylemler.forEach(eylem => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "secenek-btn";
+            btn.innerText = youCanCumlesiYap(eylem);
+            btn.disabled = true;
+            btn.onclick = () => secenekKontrol(eylem, btn);
+            alan.appendChild(btn);
+        });
+    }
+
+    function secenekButonlariniAktifYap(aktifMi) {
+        const butonlar = document.querySelectorAll("#secenekAlani .secenek-btn");
+        butonlar.forEach(btn => {
+            btn.disabled = !aktifMi;
+        });
+    }
+
+    function karakterDurumAyarla(sinifAdi) {
+        const karakter = document.getElementById("karakterKutu");
+        if (!karakter) return;
+        karakter.className = "karakter-kutu";
+        if (sinifAdi) {
+            karakter.classList.add(sinifAdi);
+        }
+    }
+
+    function sahneyiBaslat() {
+        if (!oyunAktif) return;
+
+        zamanlayicilariTemizle();
+        secimBekleniyor = false;
+        karakterAksesuarlariniSifirla();
+
+        aktifDogruEylem = eylemListesi[mevcutSahneIndex];
+        const sahneNoEl = document.getElementById("sahneNo");
+        const toplamEl = document.getElementById("toplamSahne");
+        const durumEl = document.getElementById("hedefDurum");
+        const mesajEl = document.getElementById("mesajAlani");
+        const engelKutu = document.getElementById("engelKutu");
+        const ayiKutu = document.getElementById("ayiKutu");
+        const karakterKutu = document.getElementById("karakterKutu");
+        const dansPartnerKutu = document.getElementById("dansPartnerKutu");
+        const kampKatman = document.getElementById("kampKatman");
+        const puzzleKatman = document.getElementById("puzzleKatman");
+        const notaEfekt = document.getElementById("notaEfekt");
+        const suYuzeyOn = document.getElementById("suYuzeyOn");
+        const maceraSahne = document.getElementById("maceraSahne");
+
+        if (sahneNoEl) sahneNoEl.innerText = mevcutSahneIndex + 1;
+        if (toplamEl) toplamEl.innerText = eylemListesi.length;
+
+        const aciklama = SAHNE_ACIKLAMALARI[aktifDogruEylem] || `Önünde "${aktifDogruEylem}" gerektiren bir durum var!`;
+        if (durumEl) durumEl.innerText = `${aciklama}`;
+
+        if (maceraSahne) maceraSahne.classList.remove("kamp-modu");
+        if (kampKatman) kampKatman.classList.remove("aktif");
+        if (puzzleKatman) puzzleKatman.classList.remove("aktif");
+        if (notaEfekt) notaEfekt.classList.remove("aktif");
+        if (suYuzeyOn) suYuzeyOn.classList.remove("aktif");
+        if (dansPartnerKutu) dansPartnerKutu.classList.remove("aktif", "dans-ediyor");
+
+        if (karakterKutu) {
+            karakterKutu.style.transition = "left 0.7s ease, bottom 0.55s ease, transform 0.45s ease, opacity 0.3s ease";
+            karakterKutu.style.opacity = "1";
+            karakterKutu.style.left = "18%";
+            karakterKutu.style.bottom = "72px";
+        }
+        karakterDurumAyarla("kosuyor");
+
+        if (engelKutu) {
+            engelKutu.className = "engel-kutu";
+            engelKutu.style.transition = "left 0.7s ease, bottom 0.55s ease, opacity 0.35s ease, transform 0.45s ease";
+            engelKutu.style.left = "108%";
+            engelKutu.style.bottom = "64px";
+            engelKutu.style.opacity = "1";
+        }
+        engelGorseliniYerlestir(aktifDogruEylem);
+
+        if (aktifDogruEylem === "dance" && dansPartnerKutu) {
+            dansPartnerKutu.classList.add("aktif");
+        }
+
+        if (ayiKutu) {
+            ayiKutu.classList.remove("aktif", "kosuyor");
+            ayiKutu.style.left = "-110px";
+        }
+
+        secenekleriHazirla(aktifDogruEylem);
+
+        if (mesajEl) {
+            mesajEl.style.color = "#334155";
+            mesajEl.innerText = "Gözlüklü karakter sağa koşuyor...";
+        }
+
+        kosuZamanlayici = setTimeout(() => {
+            if (!oyunAktif) return;
+            if (karakterKutu) {
+                karakterKutu.style.left = "40%";
+            }
+
+            if (engelKutu) {
+                if (aktifDogruEylem === "play football") {
+                    // Top karakterin ayağının hemen önünde dursun
+                    engelKutu.style.left = "49%";
+                    engelKutu.style.bottom = "56px";
+                } else if (aktifDogruEylem === "catch") {
+                    // Top sağ taraftan zıplayarak ona doğru gelsin
+                    engelKutu.classList.add("top-ziplayan");
+                    engelKutu.style.left = "62%";
+                    engelKutu.style.bottom = "82px";
+                } else {
+                    engelKutu.style.left = "66%";
+                }
+            }
+
+            if (aktifDogruEylem === "run" && ayiKutu) {
+                ayiKutu.classList.add("aktif", "kosuyor");
+            }
+        }, 250);
+
+        duraklamaZamanlayici = setTimeout(() => {
+            if (!oyunAktif) return;
+            karakterDurumAyarla("");
+            if (ayiKutu) ayiKutu.classList.remove("kosuyor");
+            secimBekleniyor = true;
+            secenekButonlariniAktifYap(true);
+            if (mesajEl) {
+                mesajEl.style.color = "#1e3a8a";
+                mesajEl.innerText = `${aciklama} Doğru "You can ..." cümlesini seç!`;
+            }
+        }, 1900);
+    }
+
+    function dogruAksiyonOynat(eylem) {
+        const karakterKutu = document.getElementById("karakterKutu");
+        const engelKutu = document.getElementById("engelKutu");
+        const ayiKutu = document.getElementById("ayiKutu");
+        const dansPartnerKutu = document.getElementById("dansPartnerKutu");
+        const kampKatman = document.getElementById("kampKatman");
+        const puzzleKatman = document.getElementById("puzzleKatman");
+        const notaEfekt = document.getElementById("notaEfekt");
+        const suYuzeyOn = document.getElementById("suYuzeyOn");
+        const maceraSahne = document.getElementById("maceraSahne");
+
+        const parasut = document.getElementById("karakterParasut");
+        const sandik = document.getElementById("karakterSandik");
+        const gitar = document.getElementById("karakterGitar");
+        const mikrofon = document.getElementById("karakterMikrofon");
+        const normalKollar = document.getElementById("normalKollar");
+        const yukariKollar = document.getElementById("yukariKollar");
+
+        // 1. RUN: Ayı arkadan onu kovalıyor!
+        if (eylem === "run") {
+            karakterDurumAyarla("hizli-kosuyor");
+            if (engelKutu) engelKutu.style.opacity = "0";
+            if (karakterKutu) {
+                karakterKutu.style.transition = "left 1.75s linear";
+                karakterKutu.style.left = "112%";
+            }
+            if (ayiKutu) {
+                ayiKutu.classList.add("aktif", "kosuyor");
+                ayiKutu.style.transition = "left 1.85s linear";
+                ayiKutu.style.left = "94%";
+            }
+            return 2050;
+        }
+
+        // 2. PLAY THE GUITAR: Gitarı kucağına alır, çalar ve notalar yükselir
+        if (eylem === "play the guitar") {
+            if (engelKutu) engelKutu.style.opacity = "0";
+            if (gitar) gitar.style.display = "inline";
+            if (notaEfekt) notaEfekt.classList.add("aktif");
+            if (karakterKutu) karakterKutu.style.left = "50%";
+            karakterDurumAyarla("aksiyon-calma");
+            return 1900;
+        }
+
+        // 3. SING: Mikrofonu eline alır ve birkaç müzik notası yükselir
+        if (eylem === "sing") {
+            if (engelKutu) engelKutu.style.opacity = "0";
+            if (mikrofon) mikrofon.style.display = "inline";
+            if (notaEfekt) notaEfekt.classList.add("aktif");
+            if (karakterKutu) karakterKutu.style.left = "50%";
+            karakterDurumAyarla("aksiyon-calma");
+            return 1900;
+        }
+
+        // 4. PLAY THE PIANO: Piyanonun başına geçer, çalar ve notalar çıkar
+        if (eylem === "play the piano") {
+            if (notaEfekt) notaEfekt.classList.add("aktif");
+            if (karakterKutu) karakterKutu.style.left = "56%";
+            karakterDurumAyarla("aksiyon-calma");
+            return 1850;
+        }
+
+        // 5. DRIVE: Arabanın kapısına yürür, içine biner ve araba uzaklaşır
+        if (eylem === "drive") {
+            if (karakterKutu && engelKutu) {
+                karakterDurumAyarla("kosuyor");
+                karakterKutu.style.left = "63%";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    karakterKutu.style.opacity = "0";
+                    engelKutu.style.transition = "left 1.2s ease-in";
+                    engelKutu.style.left = "122%";
+                }, 480);
+            }
+            return 1900;
+        }
+
+        // 6. FLY: Uçurum kenarındaki paraşütü takar, süzülerek karşıya uçar
+        if (eylem === "fly") {
+            if (karakterKutu) {
+                karakterDurumAyarla("kosuyor");
+                karakterKutu.style.left = "50%";
+                karakterKutu.style.bottom = "116px";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    if (parasut) parasut.style.display = "inline";
+                    karakterDurumAyarla("aksiyon-ucma");
+                    karakterKutu.style.left = "82%";
+                    karakterKutu.style.bottom = "136px";
+                }, 420);
+            }
+            return 2250;
+        }
+
+        // 7. RIDE A BIKE: Bisiklete biner ve çok hızlı kaybolmadan orta hızda sürer
+        if (eylem === "ride a bike") {
+            karakterDurumAyarla("aksiyon-calma");
+            if (karakterKutu && engelKutu) {
+                engelKutu.style.left = "45%";
+                karakterKutu.style.left = "45%";
+                karakterKutu.style.bottom = "96px";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    engelKutu.style.transition = "left 1.85s ease-in-out";
+                    karakterKutu.style.transition = "left 1.85s ease-in-out";
+                    engelKutu.style.left = "112%";
+                    karakterKutu.style.left = "112%";
+                }, 380);
+            }
+            return 2300;
+        }
+
+        // 8. RIDE A HORSE: Daha güzel atın üstüne oturur ve yavaşça/ahenkle ilerler
+        if (eylem === "ride a horse") {
+            karakterDurumAyarla("aksiyon-calma");
+            if (karakterKutu && engelKutu) {
+                engelKutu.style.left = "46%";
+                karakterKutu.style.left = "46%";
+                karakterKutu.style.bottom = "108px";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    engelKutu.style.transition = "left 2.15s ease-in-out";
+                    karakterKutu.style.transition = "left 2.15s ease-in-out";
+                    engelKutu.style.left = "108%";
+                    karakterKutu.style.left = "108%";
+                }, 400);
+            }
+            return 2600;
+        }
+
+        // 9. CLIMB: Ağacın gövdesine gider ve yukarı tırmanır
+        if (eylem === "climb") {
+            if (karakterKutu) {
+                karakterDurumAyarla("kosuyor");
+                karakterKutu.style.left = "65%";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    karakterDurumAyarla("aksiyon-tirmanma");
+                    karakterKutu.style.bottom = "168px";
+                }, 420);
+            }
+            return 2100;
+        }
+
+        // 10. JUMP: Hendeğin üzerinden parabolik şekilde yukarı zıplayıp karşıya iner
+        if (eylem === "jump") {
+            if (karakterKutu) {
+                karakterDurumAyarla("aksiyon-ziplama");
+                karakterKutu.style.left = "66%";
+                karakterKutu.style.bottom = "156px";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    karakterKutu.style.left = "86%";
+                    karakterKutu.style.bottom = "72px";
+                }, 480);
+            }
+            return 1650;
+        }
+
+        // 11. CARRY: Sandığı başının üstüne kaldırır ve taşıyarak yürür
+        if (eylem === "carry") {
+            if (engelKutu) engelKutu.style.opacity = "0";
+            if (sandik) sandik.style.display = "inline";
+            if (normalKollar) normalKollar.style.display = "none";
+            if (yukariKollar) yukariKollar.style.display = "inline";
+            karakterDurumAyarla("kosuyor");
+            if (karakterKutu) {
+                karakterKutu.style.transition = "left 1.75s ease-in-out";
+                karakterKutu.style.left = "86%";
+            }
+            return 2000;
+        }
+
+        // 12. SWIM: Suyun içine girer, yatay yüzer ve dalgalar üstünde görünür
+        if (eylem === "swim") {
+            if (suYuzeyOn) suYuzeyOn.classList.add("aktif");
+            if (karakterKutu) {
+                karakterKutu.style.left = "46%";
+                karakterKutu.style.bottom = "50px";
+                karakterDurumAyarla("aksiyon-yuzme");
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    karakterKutu.style.left = "84%";
+                }, 150);
+            }
+            return 2050;
+        }
+
+        // 13. DIVE: Tramplene çıkar, baş aşağı suyun derinliğine dalar ve kabarcıklar çıkar
+        if (eylem === "dive") {
+            if (suYuzeyOn) suYuzeyOn.classList.add("aktif");
+            if (karakterKutu) {
+                karakterKutu.style.left = "52%";
+                karakterKutu.style.bottom = "116px";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    karakterDurumAyarla("aksiyon-dalma");
+                    karakterKutu.style.left = "74%";
+                    karakterKutu.style.bottom = "36px";
+                }, 380);
+            }
+            return 1950;
+        }
+
+        // 14. CATCH: Sağdan zıplayarak gelen topu elleriyle yakalar
+        if (eylem === "catch") {
+            karakterDurumAyarla("aksiyon-ziplama");
+            if (karakterKutu && engelKutu) {
+                engelKutu.style.left = "45%";
+                engelKutu.style.bottom = "92px";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    engelKutu.classList.remove("top-ziplayan");
+                    karakterKutu.style.bottom = "72px";
+                }, 480);
+            }
+            return 1650;
+        }
+
+        // 15. PLAY FOOTBALL: Ayağının dibindeki topa yaklaşıp sert şut çeker
+        if (eylem === "play football") {
+            if (karakterKutu && engelKutu) {
+                karakterDurumAyarla("kosuyor");
+                karakterKutu.style.left = "46%";
+                setTimeout(() => {
+                    if (!oyunAktif) return;
+                    karakterDurumAyarla("aksiyon-ziplama");
+                    engelKutu.style.transition = "left 0.65s ease-out, bottom 0.65s ease-out";
+                    engelKutu.style.left = "116%";
+                    engelKutu.style.bottom = "146px";
+                    setTimeout(() => {
+                        if (!oyunAktif) return;
+                        karakterKutu.style.bottom = "72px";
+                    }, 350);
+                }, 320);
+            }
+            return 1750;
+        }
+
+        // 16. DO PUZZLES: Yapboz masasının başına geçer ve parçaları birleştirir
+        if (eylem === "do puzzles") {
+            if (engelKutu) engelKutu.style.opacity = "0";
+            if (puzzleKatman) puzzleKatman.classList.add("aktif");
+            if (karakterKutu) {
+                karakterKutu.style.left = "45%";
+                karakterKutu.style.bottom = "72px";
+            }
+            karakterDurumAyarla("aksiyon-calma");
+            return 1900;
+        }
+
+        // 17. DANCE: Partneriyle karşılıklı dans eder
+        if (eylem === "dance") {
+            karakterDurumAyarla("aksiyon-dans");
+            if (dansPartnerKutu) dansPartnerKutu.classList.add("aktif", "dans-ediyor");
+            if (karakterKutu) karakterKutu.style.left = "54%";
+            return 1850;
+        }
+
+        // 18. COOK: Kamp ateşinde tavuk çevirir
+        if (eylem === "cook") {
+            if (maceraSahne) maceraSahne.classList.add("kamp-modu");
+            if (kampKatman) kampKatman.classList.add("aktif");
+            if (engelKutu) engelKutu.style.opacity = "0";
+            if (karakterKutu) {
+                karakterKutu.style.left = "28%";
+                karakterKutu.style.bottom = "72px";
+            }
+            karakterDurumAyarla("aksiyon-calma");
+            return 1950;
+        }
+
+        karakterDurumAyarla("kosuyor");
+        if (karakterKutu) karakterKutu.style.left = "86%";
+        return 1600;
+    }
+
+    function secenekKontrol(secilenEylem, butonEl) {
+        if (!oyunAktif || !secimBekleniyor) return;
+        sesBaglaminiHazirla();
+
+        const mesajEl = document.getElementById("mesajAlani");
+        const karakterKutu = document.getElementById("karakterKutu");
+
+        if (secilenEylem === aktifDogruEylem) {
+            secimBekleniyor = false;
+            secenekButonlariniAktifYap(false);
+            butonEl.classList.add("dogru");
+
+            puan += DOGRU_PUAN;
+            puanGostergesiniGuncelle();
+            neseliDingCal(true);
+            cumleyiSeslendir(aktifDogruEylem);
+
+            if (mesajEl) {
+                mesajEl.style.color = "#16a34a";
+                mesajEl.innerText = `Harika! "${youCanCumlesiYap(aktifDogruEylem)}" doğru cevap (+${DOGRU_PUAN} puan).`;
+            }
+
+            const aksiyonSuresi = dogruAksiyonOynat(aktifDogruEylem);
+
+            gecisZamanlayici = setTimeout(() => {
+                if (!oyunAktif) return;
+                mevcutSahneIndex++;
+                if (mevcutSahneIndex >= eylemListesi.length) {
+                    oyunuBitir();
+                } else {
+                    sahneyiBaslat();
+                }
+            }, aksiyonSuresi);
+        } else {
+            butonEl.classList.add("yanlis");
+            butonEl.disabled = true;
+
+            kalanCan = Math.max(0, kalanCan - 1);
+            puan = Math.max(0, puan - YANLIS_CEZASI);
+            puanGostergesiniGuncelle();
+            canGostergesiniGuncelle();
+            neseliDingCal(false);
+
+            if (karakterKutu) {
+                karakterKutu.classList.remove("hasar-titreme");
+                void karakterKutu.offsetWidth;
+                karakterKutu.classList.add("hasar-titreme");
+            }
+
+            if (mesajEl) {
+                mesajEl.style.color = "#dc2626";
+                mesajEl.innerText = `"${youCanCumlesiYap(secilenEylem)}" bu durum için uygun değil! (-${YANLIS_CEZASI} puan, -1 can)`;
+            }
+
+            if (kalanCan <= 0) {
+                secimBekleniyor = false;
+                secenekButonlariniAktifYap(false);
+                gecisZamanlayici = setTimeout(() => {
+                    oyunuBitir();
+                }, 700);
+            }
+        }
+    }
+
+    async function oyunuBaslat() {
+        const adInput = document.getElementById("ogrenciAd");
+        const sinifInput = document.getElementById("ogrenciSinif");
+        ogrenciAdi = adInput ? adInput.value.trim() : "";
+        ogrenciSinifi = sinifInput ? sinifInput.value.trim() : "";
+
+        if (!ogrenciAdi || !ogrenciSinifi) {
+            alert("Lütfen adını ve sınıfını yaz!");
+            return;
+        }
+
+        await eylemleriYukle();
+
+        if (!Array.isArray(eylemListesi) || eylemListesi.length === 0) {
+            eylemListesi = [...VARSAYILAN_EYLEMLER];
+        }
+
+        sesBaglaminiHazirla();
+        tarayiciSesleriniYukle();
+
+        eylemListesi = diziyiKaristir(eylemListesi);
+        mevcutSahneIndex = 0;
+        puan = 0;
+        kalanCan = MAKSIMUM_CAN;
+        gecenSaniye = 0;
+        oyunAktif = true;
+
+        puanGostergesiniGuncelle();
+        canGostergesiniGuncelle();
+
+        document.getElementById("girisEkrani").classList.add("gizli");
+        document.getElementById("sonucEkrani").classList.add("gizli");
+        document.getElementById("oyunEkrani").classList.remove("gizli");
+
+        document.getElementById("oyuncuBilgi").innerText = `${ogrenciAdi} (${ogrenciSinifi})`;
+        sureSayaciniBaslat();
+        sahneyiBaslat();
+    }
+
+    async function oyunuBitir() {
+        oyunAktif = false;
+        secimBekleniyor = false;
+        sureSayaciniDurdur();
+        zamanlayicilariTemizle();
+
+        document.getElementById("oyunEkrani").classList.add("gizli");
+        document.getElementById("sonucEkrani").classList.remove("gizli");
+
+        const maksimumPuan = Math.max(1, eylemListesi.length * DOGRU_PUAN);
+        const basariYuzdesi = (puan / maksimumPuan) * 100;
+        const toplamSureYazi = sureyiBicimlendir(gecenSaniye);
+
+        let yildizSayisi = 1;
+        let yildizMesaji = "Güzel macera! Biraz daha pratikle harika olacaksın.";
+        if (basariYuzdesi >= 80 && kalanCan > 0) {
+            yildizSayisi = 3;
+            yildizMesaji = "Mükemmel! Gözlüklü karakter tüm engelleri geçti!";
+        } else if (basariYuzdesi >= 50) {
+            yildizSayisi = 2;
+            yildizMesaji = "Çok iyi iş çıkardın!";
+        }
+
+        const bitisNedeni = kalanCan <= 0
+            ? "Canın bittiği için macera sona erdi."
+            : "Tüm sahneleri başarıyla tamamladın!";
+
+        document.getElementById("yildizAlani").innerText = "⭐".repeat(yildizSayisi) + "☆".repeat(3 - yildizSayisi);
+        document.getElementById("sonucMetni").innerHTML = `
+            <strong>${ogrenciAdi}</strong> (${ogrenciSinifi})<br>
+            ${yildizMesaji}<br>
+            <span style="font-size:15px; color:#64748b;">${bitisNedeni}</span><br>
+            Toplam Puanın: <strong>${puan} / ${maksimumPuan}</strong><br>
+            Süre: <strong>${toplamSureYazi}</strong>
+        `;
+
+        await googleTabloyaKaydet(maksimumPuan, yildizSayisi, toplamSureYazi);
+    }
+
+    async function googleTabloyaKaydet(maksimumPuan, yildizSayisi, toplamSureYazi) {
+        const simdi = new Date();
+        const tarihSaat = simdi.toLocaleDateString('tr-TR') + " " +
+                          simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        const durumKutusu = document.getElementById("kayitDurumu");
+
+        const veriPaketi = {
+            oyun_adi: OYUNUN_ADI,
+            ogrenci_adi: ogrenciAdi,
+            sinifi: ogrenciSinifi,
+            puan: `${puan} / ${maksimumPuan}`,
+            sure: toplamSureYazi,
+            puan_sure: `${puan} / ${maksimumPuan} / ${toplamSureYazi}`,
+            yildiz: `${yildizSayisi} Yıldız`,
+            tarih_saat: tarihSaat
+        };
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(veriPaketi)
+            });
+            if (durumKutusu) {
+                durumKutusu.innerHTML = "✅ Tebrikler! Sonucun öğretmeninin listesine başarıyla kaydedildi.";
+            }
+        } catch (err) {
+            if (durumKutusu) {
+                durumKutusu.style.background = "#fef3c7";
+                durumKutusu.style.color = "#92400e";
+                durumKutusu.innerHTML = "ℹ️ Oyun tamamlandı (Çevrimdışı mod).";
+            }
+        }
+    }
+
+    eylemleriYukle();
+</script>
+
+</body>
+</html>
