@@ -797,8 +797,10 @@
             kutuEl.innerHTML = "";
             kutuEl.appendChild(img);
         };
-        img.onerror = deneSonraki;
-        deneSonraki();
+        img.onerror = () => {
+            console.warn("Yüklenemeyen resim yolu:", img.src);
+            deneSonraki();
+        };
     }
 
     function arabaKonumunuGuncelle() {
