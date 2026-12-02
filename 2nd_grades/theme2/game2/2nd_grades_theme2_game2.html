@@ -284,6 +284,7 @@
             line-height: 1.15;
             text-align: center;
             word-break: break-word;
+            display: none;
         }
 
         .araba-kutu {
@@ -409,8 +410,8 @@
             <span>Puan: <strong id="puan">0</strong></span>
             <span id="canGosterge" class="can-rozet">❤️❤️❤️❤️</span>
             <span id="sureGosterge" class="sure-rozet">0 sn</span>
-            <a href="../../../index.html" class="cikis-link">🏠 Ana Sayfa</a>
-                 </div>
+            <a href="https://anenglishteacher74.github.io/student-games-website/" class="cikis-link">🏠 Ana Sayfa</a>
+        </div>
 
         <div class="hedef-panel">
             <div class="hedef-yazi-kutu">
@@ -487,6 +488,8 @@
     let oyunDonguId = null;
     let sonZaman = 0;
     let oyunAktif = false;
+    let ogrenciAdi = "";
+    let ogrenciSinifi = "";
 
     let aktifSes = null;
     let sesBaglami = null;
@@ -580,10 +583,10 @@
             if (!yanit.ok) throw new Error("Dosya bulunamadı");
             const metin = await yanit.text();
             const satirlar = metin
-                .split(/
-?
-|,/)
-                .map(s => s.replace(/^\d+[\-\.\)]\s*/, "").trim().toLowerCase())
+                .split("\n")
+                .join(",")
+                .split(",")
+                .map(s => s.replace(/\r/g, "").replace(/^\d+[\-\.\)]\s*/, "").trim().toLowerCase())
                 .filter(s => s.length > 0);
             if (satirlar.length > 0) {
                 kelimeListesi = satirlar;
@@ -596,12 +599,6 @@
                 baslaBtn.innerText = "Başla ▶";
             }
         }
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", kelimeleriYukle);
-    } else {
-        kelimeleriYukle();
     }
 
     function enterKontrol(e) {
@@ -736,22 +733,25 @@
         } catch (e) {}
     }
 
+
     function dosyaVaryasyonlariniOlustur(kelime) {
         const temiz = kelime.trim().toLowerCase();
         const altCizgi = temiz.replace(/\s+/g, "_");
         const tire = temiz.replace(/\s+/g, "-");
         const birlesik = temiz.replace(/\s+/g, "");
         const tabanlar = Array.from(new Set([temiz, altCizgi, tire, birlesik]));
-        const uzantilar = ["jfif", "png", "jpg", "jpeg", "webp"];
+        const uzantilar = ["png", "jpg", "jpeg", "jfif", "webp"];
         const adaylar = [];
 
         tabanlar.forEach(t => {
+            const kodluTaban = encodeURIComponent(t);
             uzantilar.forEach(uz => {
-                adaylar.push(`resimler/${t}.${uz}`);
+                adaylar.push(`resimler/${kodluTaban}.${uz}`);
             });
         });
         return adaylar;
     }
+    
 
     function esyaSvgUret(kelime) {
         const k = kelime.toLowerCase();
@@ -786,21 +786,28 @@
         kutuEl.innerHTML = yedekSvg;
 
         let idx = 0;
+        let yuklendi = false;
         const img = document.createElement("img");
         img.alt = kelime;
 
+        img.onload = () => {
+            if (yuklendi) return;
+            yuklendi = true;
+            kutuEl.innerHTML = "";
+            kutuEl.appendChild(img);
+        };
+
+        img.onerror = () => {
+            if (yuklendi) return;
+            deneSonraki();
+        };
+
         function deneSonraki() {
-            if (!kutuEl.isConnected) return;
+            if (yuklendi) return;
             if (idx >= adaylar.length) return;
             img.src = adaylar[idx++];
         }
 
-        img.onload = () => {
-            if (!kutuEl.isConnected) return;
-            kutuEl.innerHTML = "";
-            kutuEl.appendChild(img);
-        };
-        img.onerror = deneSonraki;
         deneSonraki();
     }
 
@@ -898,7 +905,7 @@
             });
         });
 
-        dalgaBeklemeMesafesi = 205;
+        dalgaBeklemeMesafesi = 310;
     }
 
     function carpmaKontrolu(nesne, sahneYuksekligi) {
@@ -971,7 +978,7 @@
 
         const sahne = document.getElementById("yolSahne");
         const sahneYuksekligi = sahne ? sahne.clientHeight : 360;
-        const hiz = 145;
+        const hiz = 115;
         const adim = hiz * dt;
 
         dalgaBeklemeMesafesi -= adim;
@@ -1134,3 +1141,6 @@
 
 </body>
 </html>
+
+
+        
