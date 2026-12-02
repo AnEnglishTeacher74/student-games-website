@@ -1,0 +1,18 @@
+climb
+fly
+swim
+dive
+run
+jump
+dance
+sing
+cook
+carry
+catch
+drive
+ride a bike
+ride a horse
+play football
+play the guitar
+play the piano
+do puzzles
