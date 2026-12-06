@@ -1,14 +1,18 @@
-pencil
-book
-notebook
-pencil case
-rubber
-sharpener
-bag
-door
-window
-table
-desk
+
+This is a pencil
+This is a book
+This is a notebook
+This is a pencil case
+This is a rubber
+This is a sharpener
+This is a bag
+This is a door
+This is a window
+This is a table
+This is a desk
+This is a computer
+This is a board
+This is a smart board
 scissors
-computer
-glue
+This is a chalk
+This is a glue
