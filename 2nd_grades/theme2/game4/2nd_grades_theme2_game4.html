@@ -586,39 +586,67 @@
         .yildiz-kutusu { font-size: 42px; margin: 10px 0; letter-spacing: 6px; }
         .kayit-bilgi { margin: 12px 0; font-size: 14px; font-weight: bold; color: #1e90ff; }
 
+             #rotate-warning {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(16, 24, 32, 0.96);
+            z-index: 90;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        @media screen and (max-width: 768px) and (orientation: portrait) {
+            #rotate-warning:not(.dismissed) {
+                display: flex;
+            }
+        }
+
+
     </style>
 </head>
-<body>
-<div id="scale-wrapper">
-    <div class="game-container">
-            <div class="game-container" style="position: relative;">
-        <div id="girisEkrani" class="overlay-screen">
-            <div class="kart">
-                <h2>🏫 Classroom Instructions</h2>
-                <p style="color:#475569; margin-bottom:14px; font-weight:bold;">2nd Grade — Theme 2: Classroom Instructions</p>
-                <div class="input-grup">
-                    <label for="ogrenciAd">Adın ve Soyadın:</label>
-                    <input type="text" id="ogrenciAd" placeholder="Örn: Ali Demir" onkeydown="enterKontrol(event)">
-                </div>
-                <div class="input-grup">
-                    <label for="ogrenciSinif">Sınıfın:</label>
-                    <input type="text" id="ogrenciSinif" placeholder="Örn: 2-A" onkeydown="enterKontrol(event)">
-                </div>
-                <button type="button" class="btn btn-basla" onclick="oyunuBaslat()">Başla ▶</button>
-                <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
-            </div>
-        </div>
 
-        <div id="sonucEkrani" class="overlay-screen gizli">
-            <div class="kart">
-                <h2>🎉 Oyun Tamamlandı!</h2>
-                <div id="yildizAlani" class="yildiz-kutusu"></div>
-                <p id="sonucMetni" style="font-size:17px; line-height:1.5; color:#111111;"></p>
-                <div id="kayitDurumu" class="kayit-bilgi">Sonucun öğretmenine gönderiliyor...</div>
-                <button type="button" class="btn btn-basla" onclick="location.reload()">Tekrar Oyna ↻</button>
-                <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
-            </div>
+<body>
+
+<div id="rotate-warning">
+    <div class="kart">
+        <div style="font-size: 48px; margin-bottom: 10px;">📱🔄</div>
+        <h2>Telefonu Yan Çevir</h2>
+        <p style="color:#444; font-size:15px; margin-bottom:18px;">Sınıf sahnesini ve butonları daha büyük görmek için telefonunu yatay konuma getir!</p>
+        <button type="button" class="btn btn-anasayfa" onclick="document.getElementById('rotate-warning').classList.add('dismissed')">Yine de Dikey Oyna</button>
+    </div>
+</div>
+
+<div id="girisEkrani" class="overlay-screen">
+    <div class="kart">
+        <h2>🏫 Classroom Instructions</h2>
+        <p style="color:#555; margin-bottom:16px; font-size:14px;">2nd Grade — Theme 2: Classroom Instructions</p>
+        <div class="input-grup">
+            <label for="ogrenciAd">Adın ve Soyadın:</label>
+            <input type="text" id="ogrenciAd" placeholder="Örn: Ali Yılmaz" onkeydown="enterKontrol(event)">
         </div>
+        <div class="input-grup">
+            <label for="ogrenciSinif">Sınıfın:</label>
+            <input type="text" id="ogrenciSinif" placeholder="Örn: 2-A" onkeydown="enterKontrol(event)">
+        </div>
+        <button type="button" class="btn btn-basla" onclick="oyunuBaslat()">Başla ▶</button>
+        <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
+    </div>
+</div>
+
+<div id="sonucEkrani" class="overlay-screen gizli">
+    <div class="kart">
+        <h2>🎉 Oyun Tamamlandı!</h2>
+        <div class="yildiz-kutusu" id="yildizAlani">⭐⭐⭐</div>
+        <p id="sonucMetni" style="font-size:16px; line-height:1.6; color:#222;"></p>
+        <div class="kayit-bilgi" id="kayitDurumu">Sonucun öğretmenine gönderiliyor...</div>
+        <button type="button" class="btn btn-basla" onclick="location.reload()">Tekrar Oyna ↻</button>
+        <button type="button" class="btn btn-anasayfa" onclick="window.location.href='https://anenglishteacher74.github.io/student-games-website/'">🏠 Ana Sayfaya Dön</button>
+    </div>
+</div>
+
+<div id="scale-wrapper">
+    <div class="game-container" style="position: relative;">
 
         <div class="top-bar">
             <div class="badge" id="counter">1 / 14</div>
