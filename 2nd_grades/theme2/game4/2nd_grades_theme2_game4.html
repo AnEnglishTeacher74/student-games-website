@@ -1147,31 +1147,38 @@
         document.getElementById('yildizAlani').textContent = "⭐".repeat(yildizSayisi);
         document.getElementById('sonucMetni').innerHTML = `Tebrikler <b>${ogrenciAd}</b> (${ogrenciSinif})!<br>Toplam Puanın: <b>${puan}</b><br>Süren: <b>${gecenSure} saniye</b>`;
         document.getElementById('sonucEkrani').classList.remove('gizli');
+                const simdi = new Date();
+        const tarihSaat = simdi.toLocaleDateString('tr-TR') + " " +
+                          simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        const maksimumPuan = sentences.length * 10;
+        const dk = Math.floor(gecenSure / 60);
+        const sn = gecenSure % 60;
+        const toplamSureYazi = `${dk} dk ${sn < 10 ? '0' : ''}${sn} sn`;
 
-        const simdi = new Date();
-        const veri = {
-            oyunAdi: OYUN_ADI,
-            ogrenciAdi: ogrenciAd,
-            sinif: ogrenciSinif,
-            puan: puan,
-            yildiz: yildizSayisi,
-            tarih: simdi.toLocaleDateString('tr-TR'),
-            saat: simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+        const veriPaketi = {
+            oyun_adi: OYUN_ADI,
+            ogrenci_adi: ogrenciAd,
+            sinifi: ogrenciSinif,
+            puan: `${puan} / ${maksimumPuan} (${toplamSureYazi})`,
+            sure: toplamSureYazi,
+            puan_sure: `${puan} / ${maksimumPuan} / ${toplamSureYazi}`,
+            yildiz: `${yildizSayisi} Yıldız`,
+            tarih_saat: tarihSaat
         };
 
         fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(veri)
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(veriPaketi)
         })
         .then(() => {
-            document.getElementById('kayitDurumu').textContent = "✅ Sonucun öğretmenine başarıyla kaydedildi!";
+            document.getElementById('kayitDurumu').textContent = "✅ Tebrikler! Sonucun öğretmeninin listesine başarıyla kaydedildi.";
         })
         .catch(() => {
             document.getElementById('kayitDurumu').textContent = "⚠️ Bağlantı hatası, ancak oyun tamamlandı.";
         });
-    }
+     }
 </script>
 </body>
 </html>
